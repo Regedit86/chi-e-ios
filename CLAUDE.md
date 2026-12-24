@@ -1,0 +1,41 @@
+# ChiÈ (DiChiParlano), app iPhone
+
+Mentre guardo un film o una serie alla TV, il telefono ascolta i dialoghi. Quando un personaggio viene **nominato**, compare la scheda con volto, nome e attore. Uso personale, installazione con AltStore.
+
+Rispondi in italiano. Commenti e testi dell'app in italiano.
+
+## Ambiente
+
+- Si lavora su Windows, senza Mac né Xcode: l'app **non si compila in locale**. La verifica è GitHub Actions (`.github/workflows/build.yml`).
+- Se la build fallisce: `gh run view --log-failed`, oppure il riassunto degli errori nella pagina della build.
+- Non dire che l'app funziona finché la build non è verde e non è stata provata sull'iPhone.
+
+## Struttura
+
+| Percorso | Contenuto |
+|---|---|
+| `project.yml` | Progetto XcodeGen, comprese le voci di Info.plist |
+| `Nucleo/` | Swift puro: ricerca dei nomi, varianti, cast da Wikipedia. Test su Linux |
+| `App/Ascolto.swift` | Microfono e trascrizione Apple |
+| `App/Catalogo.swift` | TVmaze per le serie, Wikipedia per i film |
+| `App/Visione.swift` | Dal testo riconosciuto alle schede |
+| `App/*View.swift` | Schermate |
+
+## Decisioni da rispettare
+
+- Tutto sul telefono: niente LLM, niente servizi a consumo, niente riconoscimento dei volti.
+- **Non usare TMDB**: i suoi termini escludono l'uso in applicazioni AI.
+- Motore predefinito `DictationTranscriber` con `farField`: accetta i nomi suggeriti (`contextualStrings`, massimo 100). `SpeechTranscriber` li ignora senza dare errori.
+- Sul testo provvisorio valgono solo i nomi esatti e certi.
+- Mai salvare l'audio. La trascrizione resta in memoria.
+- Bundle ID fisso: `it.brentegani.dichiparlano`.
+- `SWIFT_VERSION` 5.0 per scelta. L'SDK è iOS 26: `AnalyzerInputConverter` e `CaptureInputSequenceProvider` sono di iOS 27, non usarli.
+
+## Ricerca dei nomi
+
+La stessa logica esiste in tre versioni: `prova_nomi.py`, `web/nomi.js`, `Nucleo/`. `casi.json` contiene i risultati attesi generati da Python. Se cambi una regola, cambiala ovunque e rigenera i casi.
+
+## Possibili passi successivi
+
+- Modello linguistico su misura con la pronuncia dei nomi (`customizedLanguage(modelConfiguration:)`)
+- Livello di sicurezza del riconoscimento per scartare i nomi incerti

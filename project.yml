@@ -1,0 +1,38 @@
+name: DiChiParlano
+options:
+  bundleIdPrefix: it.brentegani
+  deploymentTarget:
+    iOS: "26.0"
+packages:
+  Nucleo:
+    path: Nucleo
+targets:
+  DiChiParlano:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - package: Nucleo
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: ChiÈ
+        CFBundleShortVersionString: "0.1"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        NSMicrophoneUsageDescription: Ascolta i dialoghi per riconoscere i nomi dei personaggi. L'audio resta sul telefono.
+        NSSpeechRecognitionUsageDescription: Trascrive i dialoghi sul telefono per trovare i nomi dei personaggi.
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        ITSAppUsesNonExemptEncryption: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: it.brentegani.dichiparlano
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: false
