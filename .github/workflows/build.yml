@@ -13,15 +13,15 @@ jobs:
     timeout-minutes: 10
     container: swift:6.1
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: swift test --package-path Nucleo
   ipa:
     name: File per AltStore
     needs: test
-    runs-on: macos-26
-    timeout-minutes: 25
+    runs-on: macos-26-intel   # i Mac arm64 hanno spesso code lunghe
+    timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: xcodebuild -version
       - run: brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
       - run: xcodegen generate
