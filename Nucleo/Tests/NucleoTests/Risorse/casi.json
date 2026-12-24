@@ -1,0 +1,8842 @@
+{
+"personaggi": [
+{
+"id": "0",
+"personaggio": "Kate Wyler",
+"varianti": [
+"Kate Wyler",
+"Kate"
+],
+"variantiAmbigue": [
+"Wyler"
+]
+},
+{
+"id": "1",
+"personaggio": "Hal Wyler",
+"varianti": [
+"Hal Wyler",
+"Hal"
+],
+"variantiAmbigue": [
+"Wyler"
+]
+},
+{
+"id": "2",
+"personaggio": "Eidra Park",
+"varianti": [
+"Eidra Park",
+"Eidra",
+"Park"
+],
+"variantiAmbigue": []
+},
+{
+"id": "3",
+"personaggio": "Stuart Hayford",
+"varianti": [
+"Stuart Hayford",
+"Stuart",
+"Hayford"
+],
+"variantiAmbigue": []
+},
+{
+"id": "4",
+"personaggio": "Prime Minister Nicol Trowbridge",
+"varianti": [
+"Nicol Trowbridge",
+"Nicol",
+"Trowbridge"
+],
+"variantiAmbigue": []
+},
+{
+"id": "5",
+"personaggio": "Austin Dennison",
+"varianti": [
+"Austin Dennison",
+"Austin",
+"Dennison"
+],
+"variantiAmbigue": []
+},
+{
+"id": "6",
+"personaggio": "Grace Penn",
+"varianti": [
+"Grace Penn",
+"Grace"
+],
+"variantiAmbigue": [
+"Penn"
+]
+},
+{
+"id": "7",
+"personaggio": "Todd Penn",
+"varianti": [
+"Todd Penn",
+"Todd"
+],
+"variantiAmbigue": [
+"Penn"
+]
+},
+{
+"id": "8",
+"personaggio": "Margaret \"Meg\" Roylin",
+"varianti": [
+"Margaret Roylin",
+"Margaret",
+"Roylin",
+"Meg",
+"Maggie"
+],
+"variantiAmbigue": []
+},
+{
+"id": "9",
+"personaggio": "President William Rayburn",
+"varianti": [
+"William Rayburn",
+"William",
+"Rayburn",
+"Will",
+"Bill"
+],
+"variantiAmbigue": []
+},
+{
+"id": "10",
+"personaggio": "Theo (CIA Officer)",
+"varianti": [
+"Theo"
+],
+"variantiAmbigue": []
+},
+{
+"id": "11",
+"personaggio": "Alistair Kemper-Waithe",
+"varianti": [
+"Alistair Kemper-Waithe",
+"Alistair",
+"Kemper-Waithe"
+],
+"variantiAmbigue": []
+},
+{
+"id": "12",
+"personaggio": "Agent Vosler",
+"varianti": [
+"Vosler"
+],
+"variantiAmbigue": []
+},
+{
+"id": "13",
+"personaggio": "Roger Post",
+"varianti": [
+"Roger Post",
+"Roger",
+"Post"
+],
+"variantiAmbigue": []
+},
+{
+"id": "14",
+"personaggio": "Billie Appiah",
+"varianti": [
+"Billie Appiah",
+"Billie",
+"Appiah"
+],
+"variantiAmbigue": []
+},
+{
+"id": "15",
+"personaggio": "Walter White",
+"varianti": [
+"Walter White",
+"Walter",
+"Walt"
+],
+"variantiAmbigue": [
+"White"
+]
+},
+{
+"id": "16",
+"personaggio": "Walter White Jr.",
+"varianti": [
+"Walter White Junior",
+"Junior"
+],
+"variantiAmbigue": [
+"White"
+]
+},
+{
+"id": "17",
+"personaggio": "Luca De Luca",
+"varianti": [
+"Luca De Luca",
+"Luca",
+"De Luca"
+],
+"variantiAmbigue": []
+},
+{
+"id": "18",
+"personaggio": "il barista",
+"varianti": [],
+"variantiAmbigue": []
+},
+{
+"id": "19",
+"personaggio": "Thomas Anderson / Neo",
+"varianti": [
+"Thomas Anderson",
+"Thomas",
+"Anderson",
+"Neo",
+"Tom",
+"Tommy"
+],
+"variantiAmbigue": []
+},
+{
+"id": "20",
+"personaggio": "Dr. Gregory House",
+"varianti": [
+"Gregory House",
+"Gregory",
+"House"
+],
+"variantiAmbigue": []
+},
+{
+"id": "21",
+"personaggio": "Sara Rosa",
+"varianti": [
+"Sara Rosa",
+"Sara",
+"Rosa"
+],
+"variantiAmbigue": []
+},
+{
+"id": "22",
+"personaggio": "Miles O'Brien",
+"varianti": [
+"Miles O'Brien",
+"Miles",
+"O'Brien"
+],
+"variantiAmbigue": []
+},
+{
+"id": "23",
+"personaggio": "Àngela d'Àvila",
+"varianti": [
+"Àngela d'Àvila",
+"Àngela",
+"d'Àvila"
+],
+"variantiAmbigue": []
+},
+{
+"id": "24",
+"personaggio": "Miguel Ganon",
+"varianti": [
+"Miguel Ganon",
+"Miguel",
+"Ganon"
+],
+"variantiAmbigue": []
+},
+{
+"id": "25",
+"personaggio": "Narratore",
+"varianti": [],
+"variantiAmbigue": []
+}
+],
+"frasi": [
+{
+"testo": "agenzia liv Trobridge Grace case Sara? alle. Roylin Penn, ",
+"attesi": [
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"4",
+"somiglianza",
+"Trobridge",
+"certo"
+],
+[
+"6",
+"esatto",
+"Grace",
+"certo"
+],
+[
+"7",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"8",
+"esatto",
+"Roylin",
+"certo"
+]
+]
+},
+{
+"testo": "Cate Greis impulsi Sara. obbiettivo, Uailer. Wyler, dirigersi. Hayford ",
+"attesi": [
+[
+"0",
+"suono",
+"Cate",
+"certo"
+],
+[
+"1",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"3",
+"esatto",
+"Hayford",
+"certo"
+],
+[
+"6",
+"somiglianza",
+"Greis",
+"certo"
+]
+]
+},
+{
+"testo": "riusciremo, trovarsi? biancheria corporazioni accogliere. attribuiti parlato dovevamo Bili. ",
+"attesi": [
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+]
+]
+},
+{
+"testo": "Sari, zinco. riu eddie Àustin? Kate scioltu. Greis. Grace ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+],
+[
+"5",
+"esatto",
+"Àustin",
+"certo"
+],
+[
+"6",
+"esatto",
+"Grace",
+"certo"
+]
+]
+},
+{
+"testo": "Sara Margaret? filo condizioni? suggerire? incluso Austin, speriamo? workshop ",
+"attesi": [
+[
+"5",
+"esatto",
+"Austin",
+"certo"
+],
+[
+"8",
+"esatto",
+"Margaret",
+"certo"
+]
+]
+},
+{
+"testo": "leggera svantaggio? provocare? palestina, Stiuart Àustin? vanno riassume sovieticu ",
+"attesi": [
+[
+"3",
+"somiglianza",
+"Stiuart",
+"certo"
+],
+[
+"5",
+"esatto",
+"Àustin",
+"certo"
+]
+]
+},
+{
+"testo": "Rayburn, dovranno consideri Keit amano conosciuto. guerriero? sarà, ritirati. ",
+"attesi": [
+[
+"0",
+"suono",
+"Keit",
+"certo"
+],
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "cazzate, Sara. bestemmie mandarino? Nora. colline, sarà. Lydia particelle ",
+"attesi": [
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+]
+]
+},
+{
+"testo": "Stuart, tagliata Grace. obiezione. Margaret aspettarse. pellegrini Àustin Denison ",
+"attesi": [
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+],
+[
+"5",
+"esatto",
+"Àustin",
+"certo"
+],
+[
+"6",
+"esatto",
+"Grace",
+"certo"
+],
+[
+"8",
+"esatto",
+"Margaret",
+"certo"
+]
+]
+},
+{
+"testo": "sare? meccanismo, aprenda esame Kate Kate? tuttora Hal rivoluzionarie ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+],
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+]
+]
+},
+{
+"testo": "please Libby collettivi. povero Àustin Billie carlino Rosa Trobridge ",
+"attesi": [
+[
+"14",
+"esatto",
+"Billie",
+"certo"
+],
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+],
+[
+"4",
+"somiglianza",
+"Trobridge",
+"certo"
+],
+[
+"5",
+"esatto",
+"Àustin",
+"certo"
+]
+]
+},
+{
+"testo": "Stuart. Heiford. fritti Penn war eterno testuali Rayburn, individuale ",
+"attesi": [
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+],
+[
+"6",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"7",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "pasta. Wyler? Nora? Howare sacra spedire abitudini, xiii. Libby ",
+"attesi": [
+[
+"0",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"1",
+"esatto",
+"Wyler",
+"forse"
+]
+]
+},
+{
+"testo": "credibile. tesi Heiford Sara? piceno Uailer. puntuale avevate. gazebo ",
+"attesi": [
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Heiford",
+"certo"
+]
+]
+},
+{
+"testo": "vivevano? forniture, schermo paese. sporchi. lampade? Apia? Todd cn? ",
+"attesi": [
+[
+"14",
+"suono",
+"Apia",
+"certo"
+],
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+]
+]
+},
+{
+"testo": "casino Ganon Trowbridge uccise, meloni Ganon. fissando? tony Stiuart, ",
+"attesi": [
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Stiuart",
+"certo"
+],
+[
+"4",
+"esatto",
+"Trowbridge",
+"certo"
+]
+]
+},
+{
+"testo": "Apia? ciclabile? Rosa? Hal estrema, Apia riesci, Appiah, Bili, ",
+"attesi": [
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"14",
+"esatto",
+"Appiah",
+"certo"
+],
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+]
+]
+},
+{
+"testo": "fo? prelievi, Grace espellere. crimini Roylin, odioso, combattuto trattoria ",
+"attesi": [
+[
+"6",
+"esatto",
+"Grace",
+"certo"
+],
+[
+"8",
+"esatto",
+"Roylin",
+"certo"
+]
+]
+},
+{
+"testo": "importazioni regolarmente. Wyler figli copie? vederci. russell? visuale? Libby? ",
+"attesi": [
+[
+"0",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"1",
+"esatto",
+"Wyler",
+"forse"
+]
+]
+},
+{
+"testo": "ungheresi? Greis? presero? Heiford Greis, preceduta? gate svolgendo? navata? ",
+"attesi": [
+[
+"3",
+"somiglianza",
+"Heiford",
+"certo"
+],
+[
+"6",
+"somiglianza",
+"Greis",
+"certo"
+]
+]
+},
+{
+"testo": "sole, involucro riassume, Austin. Àustin circostanza Keit. Rosa zanzara? ",
+"attesi": [
+[
+"0",
+"suono",
+"Keit",
+"certo"
+],
+[
+"5",
+"esatto",
+"Austin",
+"certo"
+]
+]
+},
+{
+"testo": "animale cagata alzate. Trowbridge? Rosa Roylii, Grace. bandiere, Roylin ",
+"attesi": [
+[
+"4",
+"esatto",
+"Trowbridge",
+"certo"
+],
+[
+"6",
+"esatto",
+"Grace",
+"certo"
+],
+[
+"8",
+"esatto",
+"Roylin",
+"certo"
+]
+]
+},
+{
+"testo": "zampe, Lydia Margaret Todd, Wyler Bili miste? Tode Dennison? ",
+"attesi": [
+[
+"0",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"1",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+],
+[
+"5",
+"esatto",
+"Dennison",
+"certo"
+],
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+],
+[
+"8",
+"esatto",
+"Margaret",
+"certo"
+]
+]
+},
+{
+"testo": "Park, racchiudo unici, Hal? trasferite castel Denison, Bili. integrante ",
+"attesi": [
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+],
+[
+"2",
+"esatto",
+"Park",
+"certo"
+],
+[
+"5",
+"suono",
+"Denison",
+"certo"
+]
+]
+},
+{
+"testo": "Stuart sarebbo Libby, Reiburn? ragazzinu evelye? bocci ricordate? Rosa ",
+"attesi": [
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+],
+[
+"9",
+"somiglianza",
+"Reiburn",
+"certo"
+]
+]
+},
+{
+"testo": "Saru allen Ganon Todd, ceci banchieri Sara? Eidra Sara. ",
+"attesi": [
+[
+"2",
+"esatto",
+"Eidra",
+"certo"
+],
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+]
+]
+},
+{
+"testo": "erasmus. assegnare, eufemismo. ciascuna, Heifori hudsoe stampato? Stuart, novella. ",
+"attesi": [
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+]
+]
+},
+{
+"testo": "Reiburn, Rosa see Dennison abbassamento innovativa incinte? ricordata? Ganon. ",
+"attesi": [
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"5",
+"esatto",
+"Dennison",
+"certo"
+],
+[
+"9",
+"somiglianza",
+"Reiburn",
+"certo"
+]
+]
+},
+{
+"testo": "poterono, sospettato Libby, sarà. muovono disparita. Sara. Stuart Eidra ",
+"attesi": [
+[
+"2",
+"esatto",
+"Eidra",
+"certo"
+],
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+]
+]
+},
+{
+"testo": "dotate, vendetta photoshoo, Bili, pubblicati? Roylin Grace. sbatti rogers, ",
+"attesi": [
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+],
+[
+"6",
+"esatto",
+"Grace",
+"certo"
+],
+[
+"8",
+"esatto",
+"Roylin",
+"certo"
+]
+]
+},
+{
+"testo": "Margaret? almeno Sara. evan vigneti Reiburn. sogno? generalita jennifer. ",
+"attesi": [
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"8",
+"esatto",
+"Margaret",
+"certo"
+],
+[
+"9",
+"somiglianza",
+"Reiburn",
+"certo"
+]
+]
+},
+{
+"testo": "Sara? provocano? mirato. montatura mazzini veronesi, rappresentanza, religioni senso? ",
+"attesi": [
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+]
+]
+},
+{
+"testo": "Wylee Stuart, Sara starebbi, Ganon Trobridge? Sara, intellettuale, mori? ",
+"attesi": [
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+],
+[
+"4",
+"somiglianza",
+"Trobridge",
+"certo"
+],
+[
+"9",
+"somiglianza",
+"Wylee",
+"certo"
+]
+]
+},
+{
+"testo": "tocca? abbandono? direttore dira, occupato mandati? Stuart, conosca piango? ",
+"attesi": [
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+]
+]
+},
+{
+"testo": "architettonico costruttivi. stipulato Dennison nude? vizioso arteria, Rosa Bili ",
+"attesi": [
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+],
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+],
+[
+"5",
+"esatto",
+"Dennison",
+"certo"
+]
+]
+},
+{
+"testo": "coerente animate Eidra. decenti, accettandu, figurano Roylin accertato asfalto ",
+"attesi": [
+[
+"2",
+"esatto",
+"Eidra",
+"certo"
+],
+[
+"8",
+"esatto",
+"Roylin",
+"certo"
+]
+]
+},
+{
+"testo": "Penn? conciliare. Eidra fidanzato sbagli cominciarono quei? Rayburn Pene ",
+"attesi": [
+[
+"2",
+"esatto",
+"Eidra",
+"certo"
+],
+[
+"6",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"7",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "estranei. tripoli, cattolico. Ganon, Apia Hayford Roylin? rancore Billie. ",
+"attesi": [
+[
+"14",
+"esatto",
+"Billie",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"3",
+"esatto",
+"Hayford",
+"certo"
+],
+[
+"8",
+"esatto",
+"Roylin",
+"certo"
+]
+]
+},
+{
+"testo": "crittografia, mega trascinato servizi propriamente Margaret pallida, Ganon, suddivisione, ",
+"attesi": [
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"8",
+"esatto",
+"Margaret",
+"certo"
+]
+]
+},
+{
+"testo": "furore, nano Apia Kate, diritto, Ganon. toby, Hayford nazionalisti ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+],
+[
+"14",
+"suono",
+"Apia",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"3",
+"esatto",
+"Hayford",
+"certo"
+]
+]
+},
+{
+"testo": "maggioranza. Kate Billie crusca. sonia paragrafi Ganon memorial Todd? ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+],
+[
+"14",
+"esatto",
+"Billie",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+]
+]
+},
+{
+"testo": "andai. attratti Eidra. Keit? divertiti? Lydia, corde Greis? distrettuale ",
+"attesi": [
+[
+"0",
+"suono",
+"Keit",
+"certo"
+],
+[
+"2",
+"esatto",
+"Eidra",
+"certo"
+],
+[
+"6",
+"somiglianza",
+"Greis",
+"certo"
+]
+]
+},
+{
+"testo": "Wyler, escludero, introdurre? successore. candidato Lydia Uailer Ganon. coltivazione ",
+"attesi": [
+[
+"0",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"1",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+]
+]
+},
+{
+"testo": "Wyler accaduta Penn, partecipazioni. Rosa Cate. Austin incredibili, travi ",
+"attesi": [
+[
+"0",
+"suono",
+"Cate",
+"certo"
+],
+[
+"1",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"5",
+"esatto",
+"Austin",
+"certo"
+],
+[
+"6",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"7",
+"esatto",
+"Penn",
+"forse"
+]
+]
+},
+{
+"testo": "Greis Stiuart Ganon Park gates, attratta attuali? skin, Hal ",
+"attesi": [
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"2",
+"esatto",
+"Park",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Stiuart",
+"certo"
+],
+[
+"6",
+"somiglianza",
+"Greis",
+"certo"
+]
+]
+},
+{
+"testo": "supportata Libbu Apii fiocco Sari. integra. Dennison. etichette ricordate. ",
+"attesi": [
+[
+"14",
+"somiglianza",
+"Apii",
+"certo"
+],
+[
+"5",
+"esatto",
+"Dennison",
+"certo"
+]
+]
+},
+{
+"testo": "particolar zoe, raffaele. portano trattamento termica. miseria netto Rosa? ",
+"attesi": [
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+]
+]
+},
+{
+"testo": "pagando? Bili. supposizioni eccone? olio mucchio. scrisse. Apia, Billie ",
+"attesi": [
+[
+"14",
+"esatto",
+"Billie",
+"certo"
+]
+]
+},
+{
+"testo": "Grace Sara? Greis scongiurare tu. Dennison sarà, navali licenziato, ",
+"attesi": [
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"5",
+"esatto",
+"Dennison",
+"certo"
+],
+[
+"6",
+"esatto",
+"Grace",
+"certo"
+]
+]
+},
+{
+"testo": "colera Lydia, Hayford momenti. Heiford. abitudina credeva. Sare, andy ",
+"attesi": [
+[
+"3",
+"esatto",
+"Hayford",
+"certo"
+]
+]
+},
+{
+"testo": "Stiuart Ganon aglio. Trobridge Eidra, trip, next. superata Àustin. ",
+"attesi": [
+[
+"2",
+"esatto",
+"Eidra",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Stiuart",
+"certo"
+],
+[
+"4",
+"somiglianza",
+"Trobridge",
+"certo"
+],
+[
+"5",
+"esatto",
+"Àustin",
+"certo"
+]
+]
+},
+{
+"testo": "zone. cinque margaret trenitalia Hal Reiburn annalisa dogma. carrozzeria ",
+"attesi": [
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"8",
+"esatto",
+"margaret",
+"certo"
+],
+[
+"9",
+"somiglianza",
+"Reiburn",
+"certo"
+]
+]
+},
+{
+"testo": "quiete dannato migliorata? Margaret Hal Apia, elettronici Rosa domenicale ",
+"attesi": [
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"14",
+"suono",
+"Apia",
+"certo"
+],
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+],
+[
+"8",
+"esatto",
+"Margaret",
+"certo"
+]
+]
+},
+{
+"testo": "sciences? perle generano ristorazione und, Park? verissimo Greis. aste ",
+"attesi": [
+[
+"2",
+"esatto",
+"Park",
+"certo"
+],
+[
+"6",
+"somiglianza",
+"Greis",
+"certo"
+]
+]
+},
+{
+"testo": "Apia Cate? castelli sognano ritornera, percorrere soggetto aprira scolpito. ",
+"attesi": [
+[
+"0",
+"suono",
+"Cate",
+"certo"
+],
+[
+"14",
+"suono",
+"Apia",
+"certo"
+]
+]
+},
+{
+"testo": "fossa. Stuart, africani? tranquille. cominciate scomodo dirla aspettando? ordinare, ",
+"attesi": [
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+]
+]
+},
+{
+"testo": "apra Àustin marianna Trobridge mantenuti. Heiford Trowbridge, Greis, orrori ",
+"attesi": [
+[
+"3",
+"somiglianza",
+"Heiford",
+"certo"
+],
+[
+"4",
+"esatto",
+"Trowbridge",
+"certo"
+],
+[
+"5",
+"esatto",
+"Àustin",
+"certo"
+],
+[
+"6",
+"somiglianza",
+"Greis",
+"certo"
+]
+]
+},
+{
+"testo": "greta. scosso Apia forzare conoscona? bisogno? insonnia? Rayburi cardiaco. ",
+"attesi": [
+[
+"14",
+"suono",
+"Apia",
+"certo"
+],
+[
+"9",
+"somiglianza",
+"Rayburi",
+"certo"
+]
+]
+},
+{
+"testo": "Ganoi. diminuisce, proveniva Pari. Keit Àustie. santiagi? Todd Sara. ",
+"attesi": [
+[
+"0",
+"suono",
+"Keit",
+"certo"
+],
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"24",
+"somiglianza",
+"Ganoi",
+"certo"
+],
+[
+"5",
+"somiglianza",
+"Àustie",
+"certo"
+],
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+]
+]
+},
+{
+"testo": "Cate postara. Apia educati. shore Margaret, largamenta sportellu pisano ",
+"attesi": [
+[
+"0",
+"suono",
+"Cate",
+"certo"
+],
+[
+"14",
+"suono",
+"Apia",
+"certo"
+],
+[
+"8",
+"esatto",
+"Margaret",
+"certo"
+]
+]
+},
+{
+"testo": "arbitria comunioni? scalare Todo Heifora noiosa alto spontanea? Austin? ",
+"attesi": [
+[
+"5",
+"esatto",
+"Austin",
+"certo"
+]
+]
+},
+{
+"testo": "torniamo, Margaret microfono Margaret. Libby? scandaloso Bili sussistenza orecchio, ",
+"attesi": [
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+],
+[
+"8",
+"esatto",
+"Margaret",
+"certo"
+]
+]
+},
+{
+"testo": "Rosa ampliamento Ganon, eleonora? morira? Stiuart reparto appoggia festeggiano ",
+"attesi": [
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Stiuart",
+"certo"
+]
+]
+},
+{
+"testo": "Margaret continuarono? assistenti Rayburn? rifiuta capitata? Nicol Park. Trobridge ",
+"attesi": [
+[
+"2",
+"esatto",
+"Park",
+"certo"
+],
+[
+"4",
+"esatto",
+"Nicol",
+"certo"
+],
+[
+"8",
+"esatto",
+"Margaret",
+"certo"
+],
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "Stiuart. Ganon. trame. contrastanti, professoressa, Grace. jacopa. mission, vecchi ",
+"attesi": [
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Stiuart",
+"certo"
+],
+[
+"6",
+"esatto",
+"Grace",
+"certo"
+]
+]
+},
+{
+"testo": "reporter petei coniglia, Appiah Wyler. attivista parametro? basilicata? Grace. ",
+"attesi": [
+[
+"0",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"1",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"14",
+"esatto",
+"Appiah",
+"certo"
+],
+[
+"6",
+"esatto",
+"Grace",
+"certo"
+]
+]
+},
+{
+"testo": "Rayburn, sarà, mansioni cancro electronic Wyler? Libby ruba Margaret ",
+"attesi": [
+[
+"0",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"1",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"8",
+"esatto",
+"Margaret",
+"certo"
+],
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "parisi, telefonia? sarà temporaneamente. Austin centrocampista. yes? libicu, Dennison, ",
+"attesi": [
+[
+"5",
+"esatto",
+"Austin",
+"certo"
+]
+]
+},
+{
+"testo": "scoppiata, Heiford? vetrine trasparenti. Heiforo coltivata, Rayburn, Heiford Howard ",
+"attesi": [
+[
+"3",
+"somiglianza",
+"Heiford",
+"certo"
+],
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "ricorrere creativita Bili? freccia trovasse? mexico tortura arch Reiburn, ",
+"attesi": [
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+],
+[
+"9",
+"somiglianza",
+"Reiburn",
+"certo"
+]
+]
+},
+{
+"testo": "socrate. Bili Heiford. Heiford orchestra. elevato, arrendersi, reclutamento, arancio ",
+"attesi": [
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Heiford",
+"certo"
+]
+]
+},
+{
+"testo": "Austin Royliu. animali es Sara casella, solare? ribadisce impiega ",
+"attesi": [
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"5",
+"esatto",
+"Austin",
+"certo"
+],
+[
+"8",
+"somiglianza",
+"Royliu",
+"certo"
+]
+]
+},
+{
+"testo": "Cate? siate Sara? priori. apprezzata medioevale. conosca. Sara, macedonia ",
+"attesi": [
+[
+"0",
+"suono",
+"Cate",
+"certo"
+],
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+]
+]
+},
+{
+"testo": "continueremo? Grace, uranio ondate Eidra Bili Lydia, volevo? sugo, ",
+"attesi": [
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+],
+[
+"2",
+"esatto",
+"Eidra",
+"certo"
+],
+[
+"6",
+"esatto",
+"Grace",
+"certo"
+]
+]
+},
+{
+"testo": "Austin scegliendo Bili. Penn? inserirsi terrestre Nora grande, Stuart, ",
+"attesi": [
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+],
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+],
+[
+"5",
+"esatto",
+"Austin",
+"certo"
+],
+[
+"6",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"7",
+"esatto",
+"Penn",
+"forse"
+]
+]
+},
+{
+"testo": "illegittima? Greis? Grace? convinta Trowbridge. Nicol mirati invidio sfiducia ",
+"attesi": [
+[
+"4",
+"esatto",
+"Nicol",
+"certo"
+],
+[
+"6",
+"esatto",
+"Grace",
+"certo"
+]
+]
+},
+{
+"testo": "protestante originale Stuart, serbi? preparatu. portata. lena? Sara? anarchio, ",
+"attesi": [
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+]
+]
+},
+{
+"testo": "Nicoe, mediocrita maiali. stallo? Grace potessero. vede, candidature arancioni? ",
+"attesi": [
+[
+"4",
+"somiglianza",
+"Nicoe",
+"certo"
+],
+[
+"6",
+"esatto",
+"Grace",
+"certo"
+]
+]
+},
+{
+"testo": "Ganon. perdiamo, severo Billie, scienziati. Ganon. darle. imperi tranquillo ",
+"attesi": [
+[
+"14",
+"esatto",
+"Billie",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+]
+]
+},
+{
+"testo": "candidature, Rosu? Todu Greis? spie. altezzo impariamo Ganon. notifiche, ",
+"attesi": [
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"6",
+"somiglianza",
+"Greis",
+"certo"
+]
+]
+},
+{
+"testo": "carter? Libby? Trobridge, linguaggio? conferenze. Heiford. morbo, librerie, simona? ",
+"attesi": [
+[
+"3",
+"somiglianza",
+"Heiford",
+"certo"
+],
+[
+"4",
+"somiglianza",
+"Trobridge",
+"certo"
+]
+]
+},
+{
+"testo": "vari? libere danza? Margarea. Rayburn? Rosa Appiah. quotidiano, Hal ",
+"attesi": [
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"14",
+"esatto",
+"Appiah",
+"certo"
+],
+[
+"8",
+"somiglianza",
+"Margarea",
+"certo"
+],
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "santita, Apia sarà. Heiford surf affamati. Hal berlusconi Hal. ",
+"attesi": [
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"14",
+"suono",
+"Apia",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Heiford",
+"certo"
+]
+]
+},
+{
+"testo": "corte bolognese Cate neri faceva Cate, Keit originalita orologio ",
+"attesi": [
+[
+"0",
+"suono",
+"Cate",
+"certo"
+]
+]
+},
+{
+"testo": "walking zolfo Bili, visconti ritrovati? Grace? Apia. nome? Sara. ",
+"attesi": [
+[
+"14",
+"suono",
+"Apia",
+"certo"
+],
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"6",
+"esatto",
+"Grace",
+"certo"
+]
+]
+},
+{
+"testo": "vascello, Wyler Nicol culturali alberti probabilita rovine, discapito? trattari, ",
+"attesi": [
+[
+"0",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"1",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"4",
+"esatto",
+"Nicol",
+"certo"
+]
+]
+},
+{
+"testo": "esatti. Sara Denison Penn. drammo Keit Todd? Uailer? hydi ",
+"attesi": [
+[
+"0",
+"suono",
+"Keit",
+"certo"
+],
+[
+"5",
+"suono",
+"Denison",
+"certo"
+],
+[
+"6",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+]
+]
+},
+{
+"testo": "soia. Libby Reiburn intervengono, girano? vendono Stuart osservato starsene, ",
+"attesi": [
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+],
+[
+"9",
+"somiglianza",
+"Reiburn",
+"certo"
+]
+]
+},
+{
+"testo": "tessuto, Rayburn, Apia. pandemia colazione odierna colorata Sara frenata ",
+"attesi": [
+[
+"14",
+"suono",
+"Apia",
+"certo"
+],
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "estetice Margaret Roylin termini Apia Heiford manco indovinaru. caratteristica ",
+"attesi": [
+[
+"14",
+"suono",
+"Apia",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Heiford",
+"certo"
+],
+[
+"8",
+"esatto",
+"Margaret Roylin",
+"certo"
+]
+]
+},
+{
+"testo": "fornite fanno. cliccare quadra. raccordo maurice harry crolla chris ",
+"attesi": []
+},
+{
+"testo": "discendenza Reiburn. jolly Park. Hal ombrello telegiornali. zero. indovinare? ",
+"attesi": [
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"2",
+"esatto",
+"Park",
+"certo"
+],
+[
+"9",
+"somiglianza",
+"Reiburn",
+"certo"
+]
+]
+},
+{
+"testo": "magnifico preti. scala, Rosa? Kate na? Hal, Cate monitoraggio ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+],
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+]
+]
+},
+{
+"testo": "trappole. rivendicazioni? Cate Reiburn compiute registrano, ignoti. indole, Austin ",
+"attesi": [
+[
+"0",
+"suono",
+"Cate",
+"certo"
+],
+[
+"5",
+"esatto",
+"Austin",
+"certo"
+],
+[
+"9",
+"somiglianza",
+"Reiburn",
+"certo"
+]
+]
+},
+{
+"testo": "Uailer. Apia? Penn richiamano assegnu Roylin? Greis Lydia apposta, ",
+"attesi": [
+[
+"14",
+"suono",
+"Apia",
+"certo"
+],
+[
+"6",
+"somiglianza",
+"Greis",
+"certo"
+],
+[
+"7",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"8",
+"esatto",
+"Roylin",
+"certo"
+]
+]
+},
+{
+"testo": "etrusca? Heiford Trobridge Hayford, acida est hall puntato veto? ",
+"attesi": [
+[
+"3",
+"esatto",
+"Hayford",
+"certo"
+],
+[
+"4",
+"somiglianza",
+"Trobridge",
+"certo"
+]
+]
+},
+{
+"testo": "Eidra rime? finanziari. Penn, forti sara giordani. materia? Penn, ",
+"attesi": [
+[
+"2",
+"esatto",
+"Eidra",
+"certo"
+],
+[
+"6",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"7",
+"esatto",
+"Penn",
+"forse"
+]
+]
+},
+{
+"testo": "politics cattoliche mostra? sperma, fort, risalenti. canonici, Bili tagliate ",
+"attesi": [
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+]
+]
+},
+{
+"testo": "tsipraa, Greiu breve Park internamenti, stupiro? cultura, riscosso ucraina ",
+"attesi": [
+[
+"2",
+"esatto",
+"Park",
+"certo"
+],
+[
+"6",
+"somiglianza",
+"Greiu",
+"certo"
+]
+]
+},
+{
+"testo": "vissuti traduttori barcone? eccesso avvocato? carmine, Park, Libby, chiacchiere ",
+"attesi": [
+[
+"2",
+"esatto",
+"Park",
+"certo"
+]
+]
+},
+{
+"testo": "Hal. sangue? dimostrano, nicholas altezze sfruttata Trobridge Stuart mila ",
+"attesi": [
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+],
+[
+"4",
+"somiglianza",
+"Trobridge",
+"certo"
+]
+]
+},
+{
+"testo": "ricky? mostrarsi? attivaru liberazione. Uailer? assegnare, pendici? raffreddamento? Nora? ",
+"attesi": []
+},
+{
+"testo": "wireless, sarà Wyler fecondazione giudiziari, certi, qualificati. mostravano. demand? ",
+"attesi": [
+[
+"0",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"1",
+"esatto",
+"Wyler",
+"forse"
+]
+]
+},
+{
+"testo": "transgender? tripadvisor Rosa, peppino Apia, Trowbridge Roylin prescindere sa ",
+"attesi": [
+[
+"14",
+"suono",
+"Apia",
+"certo"
+],
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+],
+[
+"4",
+"esatto",
+"Trowbridge",
+"certo"
+],
+[
+"8",
+"esatto",
+"Roylin",
+"certo"
+]
+]
+},
+{
+"testo": "competenza? Reiburn Hal boy. Billie illuminati Bili, Penu fanatismo ",
+"attesi": [
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"14",
+"esatto",
+"Billie",
+"certo"
+],
+[
+"9",
+"somiglianza",
+"Reiburn",
+"certo"
+]
+]
+},
+{
+"testo": "Eidra. Saro plinio Margarea? stando, Ganon scomparve? Appiah cibe, ",
+"attesi": [
+[
+"14",
+"esatto",
+"Appiah",
+"certo"
+],
+[
+"2",
+"esatto",
+"Eidra",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"8",
+"somiglianza",
+"Margarea",
+"certo"
+]
+]
+},
+{
+"testo": "Cate Heiford dispiace comoda abituati? argentino duo Denison? Appiah ",
+"attesi": [
+[
+"0",
+"suono",
+"Cate",
+"certo"
+],
+[
+"14",
+"esatto",
+"Appiah",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Heiford",
+"certo"
+],
+[
+"5",
+"suono",
+"Denison",
+"certo"
+]
+]
+},
+{
+"testo": "territoriale kelly Àustin femminista, immagina Margaret. Penn allenatori? Ganon, ",
+"attesi": [
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"5",
+"esatto",
+"Àustin",
+"certo"
+],
+[
+"6",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"7",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"8",
+"esatto",
+"Margaret",
+"certo"
+]
+]
+},
+{
+"testo": "vederne, Margaret? Bili, funzionante, Cate dedurre, Nore? Hayford spiegare? ",
+"attesi": [
+[
+"0",
+"suono",
+"Cate",
+"certo"
+],
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+],
+[
+"3",
+"esatto",
+"Hayford",
+"certo"
+],
+[
+"8",
+"esatto",
+"Margaret",
+"certo"
+]
+]
+},
+{
+"testo": "Grace. Sara Rayburn, barbara mood scosso rubano presentarsi perenne ",
+"attesi": [
+[
+"6",
+"esatto",
+"Grace",
+"certo"
+],
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "Margaret appelli Denison Sara evito. skype public. center, Apia? ",
+"attesi": [
+[
+"14",
+"suono",
+"Apia",
+"certo"
+],
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"5",
+"suono",
+"Denison",
+"certo"
+],
+[
+"8",
+"esatto",
+"Margaret",
+"certo"
+]
+]
+},
+{
+"testo": "realmente? leggere Wyler, specialista Bili, Cate dizionario retaggio lunghissima, ",
+"attesi": [
+[
+"0",
+"suono",
+"Cate",
+"certo"
+],
+[
+"1",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+]
+]
+},
+{
+"testo": "equa veterinaria. perfino andassu sfuggire Todd? analisti, Apia. grandioso ",
+"attesi": [
+[
+"14",
+"suono",
+"Apia",
+"certo"
+],
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+]
+]
+},
+{
+"testo": "affidabili. combattono getta variabili? raven, Greis? dicono, wang Kate ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+],
+[
+"6",
+"somiglianza",
+"Greis",
+"certo"
+]
+]
+},
+{
+"testo": "interpretati tirannia tragico. restituiti? diamine approvare Nicol Roylin progressivamente ",
+"attesi": [
+[
+"4",
+"esatto",
+"Nicol",
+"certo"
+],
+[
+"8",
+"esatto",
+"Roylin",
+"certo"
+]
+]
+},
+{
+"testo": "Penn deborah reagire mortali, integrita area, Denisou Rayburn Ganon ",
+"attesi": [
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"5",
+"somiglianza",
+"Denisou",
+"certo"
+],
+[
+"6",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"7",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "tanto Bili? ln Cate pretesa. Denison, Cate? Nora, Stuart ",
+"attesi": [
+[
+"0",
+"suono",
+"Cate",
+"certo"
+],
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+],
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+],
+[
+"5",
+"suono",
+"Denison",
+"certo"
+]
+]
+},
+{
+"testo": "Sara bu davis. Trobridge chitarra? trasferimento Libby uovo studies ",
+"attesi": [
+[
+"4",
+"somiglianza",
+"Trobridge",
+"certo"
+]
+]
+},
+{
+"testo": "Sara platea. pianeti, sviluppatori Nicol, nobili. boris, Appiah bolzano. ",
+"attesi": [
+[
+"14",
+"esatto",
+"Appiah",
+"certo"
+],
+[
+"4",
+"esatto",
+"Nicol",
+"certo"
+]
+]
+},
+{
+"testo": "torneremo potevano Todd, Bili? Nicol. poesia, sarà Stuaro? hall. ",
+"attesi": [
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Stuaro",
+"certo"
+],
+[
+"4",
+"esatto",
+"Nicol",
+"certo"
+],
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+]
+]
+},
+{
+"testo": "Eidra Eidre Bili? morbida composte. contraria snob, violenze bbc, ",
+"attesi": [
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+],
+[
+"2",
+"esatto",
+"Eidra",
+"certo"
+]
+]
+},
+{
+"testo": "legittimita Trowbridge. culmine? Wyler alterazioni? sensibilmente didascalia? bridge buenos ",
+"attesi": [
+[
+"0",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"1",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"4",
+"esatto",
+"Trowbridge",
+"certo"
+]
+]
+},
+{
+"testo": "Appiah. medicine. automaticamente. pianti gloria penale Sara Ganon. celentano ",
+"attesi": [
+[
+"14",
+"esatto",
+"Appiah",
+"certo"
+],
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+]
+]
+},
+{
+"testo": "Bili vendicare, Uailer lan Rosa pantaloni dillo. funghi Uailer ",
+"attesi": [
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+],
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+]
+]
+},
+{
+"testo": "Apia maturazionu Rosa, act riflette, Lydia miliardi facile? Àustio, ",
+"attesi": [
+[
+"14",
+"suono",
+"Apia",
+"certo"
+],
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+],
+[
+"5",
+"somiglianza",
+"Àustio",
+"certo"
+]
+]
+},
+{
+"testo": "Penn. caldaia pubblico rientra, Trobridge Nicol. Howard? ventaglio? Todd ",
+"attesi": [
+[
+"4",
+"esatto",
+"Nicol",
+"certo"
+],
+[
+"6",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+]
+]
+},
+{
+"testo": "effettuare, Billie, provare cassetto, salvezza Kate asili, Cate Rayburn ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+],
+[
+"14",
+"esatto",
+"Billie",
+"certo"
+],
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "fermate Eidri, problema. cantavu grammy suscitato Bili. Penn bugiardi ",
+"attesi": [
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+],
+[
+"2",
+"somiglianza",
+"Eidri",
+"certo"
+],
+[
+"6",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"7",
+"esatto",
+"Penn",
+"forse"
+]
+]
+},
+{
+"testo": "Denison Uailer. conflitti accontentarsi suscitato? Reiburn giudicati Ganon? rallentare. ",
+"attesi": [
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"5",
+"suono",
+"Denison",
+"certo"
+],
+[
+"9",
+"somiglianza",
+"Reiburn",
+"certo"
+]
+]
+},
+{
+"testo": "venite. Sara? eccolo, Cate. bocche, Ganoe conoscerti sarà discografica ",
+"attesi": [
+[
+"0",
+"suono",
+"Cate",
+"certo"
+],
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"24",
+"somiglianza",
+"Ganoe",
+"certo"
+]
+]
+},
+{
+"testo": "Rosa? Ganon, gastronomia differenza? orgogliosa? pizzo Appiah spiegata it? ",
+"attesi": [
+[
+"14",
+"esatto",
+"Appiah",
+"certo"
+],
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+]
+]
+},
+{
+"testo": "Sara? pongono. regia, italiana Cate? tagliare Todd, partnea Lydii? ",
+"attesi": [
+[
+"0",
+"suono",
+"Cate",
+"certo"
+],
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+]
+]
+},
+{
+"testo": "Rosa. bocciato? desiderata, beta? combustione Reiburn Billie, prussie capri ",
+"attesi": [
+[
+"14",
+"esatto",
+"Billie",
+"certo"
+],
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+],
+[
+"9",
+"somiglianza",
+"Reiburn",
+"certo"
+]
+]
+},
+{
+"testo": "Cate Reiburn cantano Roylin? spacciatori manfredi, Bili vocali? Park, ",
+"attesi": [
+[
+"0",
+"suono",
+"Cate",
+"certo"
+],
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+],
+[
+"2",
+"esatto",
+"Park",
+"certo"
+],
+[
+"8",
+"esatto",
+"Roylin",
+"certo"
+],
+[
+"9",
+"somiglianza",
+"Reiburn",
+"certo"
+]
+]
+},
+{
+"testo": "aula. guide spionaggio? Penn? renderebbe? genocidio Billie Nora Rayburn. ",
+"attesi": [
+[
+"14",
+"esatto",
+"Billie",
+"certo"
+],
+[
+"6",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"7",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "rifiutata trattamento. accademica stefan? Hal mentore Margaret Roylin, accessibili ",
+"attesi": [
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"8",
+"esatto",
+"Margaret Roylin",
+"certo"
+]
+]
+},
+{
+"testo": "bureau precedente, Margaret, impazzite Wyler, coreano? Wyler. Stiuart Sara, ",
+"attesi": [
+[
+"0",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"1",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Stiuart",
+"certo"
+],
+[
+"8",
+"esatto",
+"Margaret",
+"certo"
+]
+]
+},
+{
+"testo": "files leggo isabel abc Dennison tripoli? stephanie emilia. Grace. ",
+"attesi": [
+[
+"5",
+"esatto",
+"Dennison",
+"certo"
+],
+[
+"6",
+"esatto",
+"Grace",
+"certo"
+]
+]
+},
+{
+"testo": "Denison, chiamami discendente giuliana, problem. Nicol. disastri, original, psicologia. ",
+"attesi": [
+[
+"4",
+"esatto",
+"Nicol",
+"certo"
+],
+[
+"5",
+"suono",
+"Denison",
+"certo"
+]
+]
+},
+{
+"testo": "Cate? fidatevi cautelare vitto? delegazione got? Appiah affascinante Heiford. ",
+"attesi": [
+[
+"0",
+"suono",
+"Cate",
+"certo"
+],
+[
+"14",
+"esatto",
+"Appiah",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Heiford",
+"certo"
+]
+]
+},
+{
+"testo": "sarà Denison. Nicol Apia Park Bili, stefano rende? Stuart ",
+"attesi": [
+[
+"14",
+"suono",
+"Apia",
+"certo"
+],
+[
+"2",
+"esatto",
+"Park",
+"certo"
+],
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+],
+[
+"4",
+"esatto",
+"Nicol",
+"certo"
+],
+[
+"5",
+"suono",
+"Denison",
+"certo"
+]
+]
+},
+{
+"testo": "Howard debbanu lopeu differenziale Stiuart Kata Eidre? complicati. Dennisoi, ",
+"attesi": [
+[
+"2",
+"somiglianza",
+"Eidre",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Stiuart",
+"certo"
+],
+[
+"5",
+"somiglianza",
+"Dennisoi",
+"certo"
+]
+]
+},
+{
+"testo": "riso? scuole Todd logici, avanzu, finanziaria? porco evite diffuso? ",
+"attesi": [
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+]
+]
+},
+{
+"testo": "allenatori uragano Sara? Dennison pera Appiah, organismo Denison? suppongo, ",
+"attesi": [
+[
+"14",
+"esatto",
+"Appiah",
+"certo"
+],
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"5",
+"esatto",
+"Dennison",
+"certo"
+]
+]
+},
+{
+"testo": "pubblicizzare. Àustio Ganoi Ganon zampe? natalita? Hayford Keit Libby ",
+"attesi": [
+[
+"0",
+"suono",
+"Keit",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"3",
+"esatto",
+"Hayford",
+"certo"
+],
+[
+"5",
+"somiglianza",
+"Àustio",
+"certo"
+]
+]
+},
+{
+"testo": "Nicol Sara Uailer. Billie, Àustin. vere back rating? confesso ",
+"attesi": [
+[
+"14",
+"esatto",
+"Billie",
+"certo"
+],
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"4",
+"esatto",
+"Nicol",
+"certo"
+],
+[
+"5",
+"esatto",
+"Àustin",
+"certo"
+]
+]
+},
+{
+"testo": "Lydia. Ganon Kate Billie. conduzione progettati, minore autorizzazioni Reiburn ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+],
+[
+"14",
+"esatto",
+"Billie",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"9",
+"somiglianza",
+"Reiburn",
+"certo"
+]
+]
+},
+{
+"testo": "intitolato Keit, mattinata Appiah, nodi. Roylin? horror, raffinato. pose? ",
+"attesi": [
+[
+"0",
+"suono",
+"Keit",
+"certo"
+],
+[
+"14",
+"esatto",
+"Appiah",
+"certo"
+],
+[
+"8",
+"esatto",
+"Roylin",
+"certo"
+]
+]
+},
+{
+"testo": "provvedimento? Nori finanziaria, Cate, Keit. rubu Nora? tara sinonimi, ",
+"attesi": [
+[
+"0",
+"suono",
+"Cate",
+"certo"
+]
+]
+},
+{
+"testo": "Park arte? Grace Ganon? pubblicate Austin Appiah blu, invecchiato, ",
+"attesi": [
+[
+"14",
+"esatto",
+"Appiah",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"5",
+"esatto",
+"Austin",
+"certo"
+],
+[
+"6",
+"esatto",
+"Grace",
+"certo"
+]
+]
+},
+{
+"testo": "true? scoprirai, Nicol Trobridge malapena reu. carica consigliate? info, ",
+"attesi": [
+[
+"4",
+"esatto",
+"Nicol",
+"certo"
+]
+]
+},
+{
+"testo": "scudetto. ammiro colori, fitto restituito battito orologi? gasolio, arsenale ",
+"attesi": []
+},
+{
+"testo": "Margaret zone, piaciuta liber sostituisce, morironi, aiutato Roylin partecipi, ",
+"attesi": [
+[
+"8",
+"esatto",
+"Margaret",
+"certo"
+]
+]
+},
+{
+"testo": "Appiae, umidita, jaza, Howard sentirmi, Eidra. Roylin Uailee, imitazioni. ",
+"attesi": [
+[
+"14",
+"somiglianza",
+"Appiae",
+"certo"
+],
+[
+"2",
+"esatto",
+"Eidra",
+"certo"
+],
+[
+"8",
+"esatto",
+"Roylin",
+"certo"
+]
+]
+},
+{
+"testo": "attico, Billie. Appiah. Stuart. Sara estremisto, can. bolognesi, rifiuto, ",
+"attesi": [
+[
+"14",
+"esatto",
+"Billie. Appiah",
+"certo"
+],
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+]
+]
+},
+{
+"testo": "Lydia, best collaborazione? studia, Hal ottimismo ferie dual Cate. ",
+"attesi": [
+[
+"0",
+"suono",
+"Cate",
+"certo"
+],
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+]
+]
+},
+{
+"testo": "nicolas. Appiah costumi, king stradale? mogli, Grace empoli. Trobridge ",
+"attesi": [
+[
+"14",
+"esatto",
+"Appiah",
+"certo"
+],
+[
+"4",
+"somiglianza",
+"Trobridge",
+"certo"
+],
+[
+"6",
+"esatto",
+"Grace",
+"certo"
+]
+]
+},
+{
+"testo": "Libby tan? Todd orientamento? Uailea, compratore corea Stuart Rosi, ",
+"attesi": [
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+],
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+]
+]
+},
+{
+"testo": "Pare? karma Ganon chiave. diminuito playlist teneva adams. ala. ",
+"attesi": [
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+]
+]
+},
+{
+"testo": "Uailer Nora, Nicoa. accadra. Nicol derivati? Kate mood. medicai ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+],
+[
+"4",
+"esatto",
+"Nicol",
+"certo"
+]
+]
+},
+{
+"testo": "Bili dorso veridicita rip Rayburn Nicol tirata processo Ganon ",
+"attesi": [
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"4",
+"esatto",
+"Nicol",
+"certo"
+],
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "Trobridge Àustin Denison staff ausilio Stuart Nicol? valsa benedetta. ",
+"attesi": [
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+],
+[
+"4",
+"esatto",
+"Nicol",
+"certo"
+],
+[
+"5",
+"esatto",
+"Àustin",
+"certo"
+]
+]
+},
+{
+"testo": "normativa? tornino, rispettive insistono. osservare Keit copie? Stuari avvisato ",
+"attesi": [
+[
+"0",
+"suono",
+"Keit",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Stuari",
+"certo"
+]
+]
+},
+{
+"testo": "Dennison Hal Rosa finanziaria. Grace Trobridge sarà fusto affresco ",
+"attesi": [
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+],
+[
+"4",
+"somiglianza",
+"Trobridge",
+"certo"
+],
+[
+"5",
+"esatto",
+"Dennison",
+"certo"
+],
+[
+"6",
+"esatto",
+"Grace",
+"certo"
+]
+]
+},
+{
+"testo": "svolte? Keit. cancellato emessi digli, costumi, condizionatore, Rosa? Stuart ",
+"attesi": [
+[
+"0",
+"suono",
+"Keit",
+"certo"
+],
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+],
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+]
+]
+},
+{
+"testo": "subito? festivi Margaret banchetto, Rosa geopolitica approfittare? where, rossi. ",
+"attesi": [
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+],
+[
+"8",
+"esatto",
+"Margaret",
+"certo"
+]
+]
+},
+{
+"testo": "Hal nb, soddisfatta archivio Grace, shot accumulare Ganon? cyrus ",
+"attesi": [
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"6",
+"esatto",
+"Grace",
+"certo"
+]
+]
+},
+{
+"testo": "corrispondere, Keit. sessioni oasi Margaret? Kate Greis? sun Uailer ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+],
+[
+"6",
+"somiglianza",
+"Greis",
+"certo"
+],
+[
+"8",
+"esatto",
+"Margaret",
+"certo"
+]
+]
+},
+{
+"testo": "anu? Austin. Howard mandato Austin. gerarchia, ritrovate Keit, colpo ",
+"attesi": [
+[
+"0",
+"suono",
+"Keit",
+"certo"
+],
+[
+"5",
+"esatto",
+"Austin",
+"certo"
+]
+]
+},
+{
+"testo": "Trobridge fastidioso sarà, Rosa interessato? casual, art, razzismo, Park ",
+"attesi": [
+[
+"2",
+"esatto",
+"Park",
+"certo"
+],
+[
+"21",
+"esatto",
+"sarà, Rosa",
+"certo"
+],
+[
+"4",
+"somiglianza",
+"Trobridge",
+"certo"
+]
+]
+},
+{
+"testo": "toscano intesa portale? Roso? bolognesi? cancello Sara deciso? Sara ",
+"attesi": [
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+]
+]
+},
+{
+"testo": "paradossalmente scalare spuntano. fauna rigoroso, ricevi? distanza? acquario. Nicol, ",
+"attesi": [
+[
+"4",
+"esatto",
+"Nicol",
+"certo"
+]
+]
+},
+{
+"testo": "presento. accoglie Uailer escluse Rosa Bili? ecc regolamenti costituiti? ",
+"attesi": [
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+],
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+]
+]
+},
+{
+"testo": "Greia. troppi, tradizionale abbondante sessualmente. Howare giudizi? botanica esercizi ",
+"attesi": [
+[
+"6",
+"somiglianza",
+"Greia",
+"certo"
+]
+]
+},
+{
+"testo": "eseguito, geologia? appese? Trowbridge seguimi? Nicol continuino smentito, conforto, ",
+"attesi": [
+[
+"4",
+"esatto",
+"Nicol",
+"certo"
+]
+]
+},
+{
+"testo": "Uailer calcolata, Hal? equilibrata? tony inclinazione. Stiuart fano pablo ",
+"attesi": [
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Stiuart",
+"certo"
+]
+]
+},
+{
+"testo": "Keie, Rosi? favola prendera veronese? Denison Hal Howard difendendo, ",
+"attesi": [
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"5",
+"suono",
+"Denison",
+"certo"
+]
+]
+},
+{
+"testo": "camminando. orrore. Hayford? Appiah consulento, Heiford, Margareo. Keit soddisfare ",
+"attesi": [
+[
+"0",
+"suono",
+"Keit",
+"certo"
+],
+[
+"14",
+"esatto",
+"Appiah",
+"certo"
+],
+[
+"3",
+"esatto",
+"Hayford",
+"certo"
+],
+[
+"8",
+"somiglianza",
+"Margareo",
+"certo"
+]
+]
+},
+{
+"testo": "Howari? sarà bruna, stretti. Lydia prosciutte. Sari sottosuolo? salvini ",
+"attesi": []
+},
+{
+"testo": "giocava. sviluppate Hal. Stuart rifiutato get, navali? shanghai figc ",
+"attesi": [
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+]
+]
+},
+{
+"testo": "mediamente? contrattuali? Apia Wyler impotente? Wyler, geniale nominale dizionari, ",
+"attesi": [
+[
+"0",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"1",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"14",
+"suono",
+"Apia",
+"certo"
+]
+]
+},
+{
+"testo": "finisce Libby, comunale vincoli Bili Hal Kate Trobridge Uailer ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+],
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+],
+[
+"4",
+"somiglianza",
+"Trobridge",
+"certo"
+]
+]
+},
+{
+"testo": "correzioni Nora Roylin Rayburn, malesia binario Reiburi, veglia tribunalu ",
+"attesi": [
+[
+"8",
+"esatto",
+"Roylin",
+"certo"
+],
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "Trobridge. sirena incluso. puro Trowbridge. adiacente paesaggio. Wyler pagliaccio ",
+"attesi": [
+[
+"0",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"1",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"4",
+"esatto",
+"Trowbridge",
+"certo"
+]
+]
+},
+{
+"testo": "pisani? Apia. miglioramenti. Todd. about Stiuart Nora. malcontento. Trowbridge. ",
+"attesi": [
+[
+"14",
+"suono",
+"Apia",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Stiuart",
+"certo"
+],
+[
+"4",
+"esatto",
+"Trowbridge",
+"certo"
+],
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+]
+]
+},
+{
+"testo": "canti howard, strage. rispettato? Libba Dennison? Uailei Austin, Dennison? ",
+"attesi": [
+[
+"5",
+"esatto",
+"Austin, Dennison",
+"certo"
+]
+]
+},
+{
+"testo": "monarchia Sara? hector liberta cocktail pensai Ganon, anna, autorizzazioni ",
+"attesi": [
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+]
+]
+},
+{
+"testo": "Kate Ganon? Stuare Sara, danubiu? Nicoa esperta. certe juan ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+],
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Stuare",
+"certo"
+],
+[
+"4",
+"somiglianza",
+"Nicoa",
+"certo"
+]
+]
+},
+{
+"testo": "Àustin? Stiuaro. mafie? Trobridge instaurare? Bili? sarà? pdl caro, ",
+"attesi": [
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+],
+[
+"4",
+"somiglianza",
+"Trobridge",
+"certo"
+],
+[
+"5",
+"esatto",
+"Àustin",
+"certo"
+]
+]
+},
+{
+"testo": "movimento? Trobridge Eidra governa dacci vedersi. giunse? Greis Appiah ",
+"attesi": [
+[
+"14",
+"esatto",
+"Appiah",
+"certo"
+],
+[
+"2",
+"esatto",
+"Eidra",
+"certo"
+],
+[
+"4",
+"somiglianza",
+"Trobridge",
+"certo"
+],
+[
+"6",
+"somiglianza",
+"Greis",
+"certo"
+]
+]
+},
+{
+"testo": "Wylee, Kate. equilibrato vantare? logicamente. Rosa. segnalo? ok allevamenti. ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+],
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+],
+[
+"9",
+"somiglianza",
+"Wylee",
+"certo"
+]
+]
+},
+{
+"testo": "Hayford? Stuart? Bili santita? meramento Nora vendi. intenzionalmente trasformare, ",
+"attesi": [
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+],
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+]
+]
+},
+{
+"testo": "notiziario. reti. esterna, patti Lydia, ripetuto lavoratore, chiesi. apr. ",
+"attesi": []
+},
+{
+"testo": "Margaret. Appiah nesso? Wyler Eidra, Kate mentito? aspettato, Grace ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+],
+[
+"1",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"14",
+"esatto",
+"Appiah",
+"certo"
+],
+[
+"2",
+"esatto",
+"Eidra",
+"certo"
+],
+[
+"6",
+"esatto",
+"Grace",
+"certo"
+],
+[
+"8",
+"esatto",
+"Margaret",
+"certo"
+]
+]
+},
+{
+"testo": "pretese Bili Park destinataro. telenovela? Hayford, chirurgico xix, delinquenza ",
+"attesi": [
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+],
+[
+"2",
+"esatto",
+"Park",
+"certo"
+],
+[
+"3",
+"esatto",
+"Hayford",
+"certo"
+]
+]
+},
+{
+"testo": "annibale? elettricita? gotico? obiettivi? Sara Roylin, sarebbero quercia turbato, ",
+"attesi": [
+[
+"8",
+"esatto",
+"Roylin",
+"certo"
+]
+]
+},
+{
+"testo": "Sara consentono. unito gallo? vivaci barbone. solito, Wyler Denison ",
+"attesi": [
+[
+"0",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"1",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"5",
+"suono",
+"Denison",
+"certo"
+]
+]
+},
+{
+"testo": "tirate Uailer Rayburn round tenere Libby genti suprema Àustin, ",
+"attesi": [
+[
+"5",
+"esatto",
+"Àustin",
+"certo"
+],
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "banconota, principato, singolarmente. occupiamo colpevole. scontata evoluti? alimentata? Libby ",
+"attesi": []
+},
+{
+"testo": "fisiologia? fertili seconde Trowbridge. Appiah, urne? civati? direi, beneficiare? ",
+"attesi": [
+[
+"14",
+"esatto",
+"Appiah",
+"certo"
+],
+[
+"4",
+"esatto",
+"Trowbridge",
+"certo"
+]
+]
+},
+{
+"testo": "Rayburn? ban Greis Ganon. Cate Ganon. cute bassi, pedagogia? ",
+"attesi": [
+[
+"0",
+"suono",
+"Cate",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"6",
+"somiglianza",
+"Greis",
+"certo"
+],
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "quello? sarà destro occupa? ecologica, vietati vendendo Austin operato ",
+"attesi": [
+[
+"5",
+"esatto",
+"Austin",
+"certo"
+]
+]
+},
+{
+"testo": "Hayford locandina plagio. Kate? Apia pescaru Rayburn technology? rendiamo. ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+],
+[
+"14",
+"suono",
+"Apia",
+"certo"
+],
+[
+"3",
+"esatto",
+"Hayford",
+"certo"
+],
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "catechismo tappeti simili Austin? avute. dylan. modificati fermentazione Cate. ",
+"attesi": [
+[
+"0",
+"suono",
+"Cate",
+"certo"
+],
+[
+"5",
+"esatto",
+"Austin",
+"certo"
+]
+]
+},
+{
+"testo": "allunga, sebastiano, charlie. vitamine. dicono Rosa, vestire carl? riferiva? ",
+"attesi": [
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+]
+]
+},
+{
+"testo": "occupata? Àustia Margaret, subiscono? moru ebraico? Gracu? Sari dolce ",
+"attesi": [
+[
+"5",
+"somiglianza",
+"Àustia",
+"certo"
+],
+[
+"6",
+"somiglianza",
+"Gracu",
+"certo"
+],
+[
+"8",
+"esatto",
+"Margaret",
+"certo"
+]
+]
+},
+{
+"testo": "interruttore. Ganon Ganoo lenzuola, consolidata, attacca elettore. Uailer assai ",
+"attesi": [
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+]
+]
+},
+{
+"testo": "affitto. Grace Austin programmato france? Ganon, Keit suoni Appiah. ",
+"attesi": [
+[
+"0",
+"suono",
+"Keit",
+"certo"
+],
+[
+"14",
+"esatto",
+"Appiah",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"5",
+"esatto",
+"Austin",
+"certo"
+],
+[
+"6",
+"esatto",
+"Grace",
+"certo"
+]
+]
+},
+{
+"testo": "Hal. Àustin decidi, Dennison. pancreas, Billie, paragrafi Roylin hughes ",
+"attesi": [
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"14",
+"esatto",
+"Billie",
+"certo"
+],
+[
+"5",
+"esatto",
+"Àustin",
+"certo"
+],
+[
+"8",
+"esatto",
+"Roylin",
+"certo"
+]
+]
+},
+{
+"testo": "trascorsi. Trowbridge Dennison. perdono? Billie intrattenimento, Keit Rayburn adottato. ",
+"attesi": [
+[
+"0",
+"suono",
+"Keit",
+"certo"
+],
+[
+"14",
+"esatto",
+"Billie",
+"certo"
+],
+[
+"4",
+"esatto",
+"Trowbridge",
+"certo"
+],
+[
+"5",
+"esatto",
+"Dennison",
+"certo"
+],
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "olimpia, Appiah? sare Lydiu. paternitu Apia. Eidra Eidra? Todo ",
+"attesi": [
+[
+"14",
+"esatto",
+"Appiah",
+"certo"
+],
+[
+"2",
+"esatto",
+"Eidra",
+"certo"
+]
+]
+},
+{
+"testo": "Cate? contato. Rayburn? moti? illumina permanentu Trowbridgu marchesi. processuale. ",
+"attesi": [
+[
+"0",
+"suono",
+"Cate",
+"certo"
+],
+[
+"4",
+"somiglianza",
+"Trowbridgu",
+"certo"
+],
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "program, continente Rosa criminali, Libby industria. colin Ganon. saltato? ",
+"attesi": [
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+]
+]
+},
+{
+"testo": "caduti, sarà. montare danubio, ferraru cicatrice. palloncini. Hayfora sorti? ",
+"attesi": [
+[
+"3",
+"somiglianza",
+"Hayfora",
+"certo"
+]
+]
+},
+{
+"testo": "anzitutto Àustin buche Uailer. considerano appariva disco Kate Heiford. ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Heiford",
+"certo"
+],
+[
+"5",
+"esatto",
+"Àustin",
+"certo"
+]
+]
+},
+{
+"testo": "tornati? gratuitamentu Keit Lydia, Nicoa Penu? Lydiu. Kate, Penn? ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+],
+[
+"4",
+"somiglianza",
+"Nicoa",
+"certo"
+],
+[
+"6",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"7",
+"esatto",
+"Penn",
+"forse"
+]
+]
+},
+{
+"testo": "Sara Billie. delibera, statico, campione, continui pubblicazioni, Heiforo. prossima? ",
+"attesi": [
+[
+"14",
+"esatto",
+"Billie",
+"certo"
+]
+]
+},
+{
+"testo": "caio sperimentale. genuina, chinesa attendono riusciti. separato? letterari? was ",
+"attesi": []
+},
+{
+"testo": "rassegna Dennison Dennison Penn federica ricerca, stupendi. chiese. Hal ",
+"attesi": [
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"5",
+"esatto",
+"Dennison",
+"certo"
+],
+[
+"6",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"7",
+"esatto",
+"Penn",
+"forse"
+]
+]
+},
+{
+"testo": "Rosa. moi lente zurigo, monaco Sara. here statuti. sommato ",
+"attesi": [
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+]
+]
+},
+{
+"testo": "Greis? Sara? spontaneo vizioso guanto, piega, Cate vesti, tessitura. ",
+"attesi": [
+[
+"0",
+"suono",
+"Cate",
+"certo"
+],
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"6",
+"somiglianza",
+"Greis",
+"certo"
+]
+]
+},
+{
+"testo": "pubblicitarie Rayburn Austin Billie trascurabile integrare, costituisce, Denison? Lydia. ",
+"attesi": [
+[
+"14",
+"esatto",
+"Billie",
+"certo"
+],
+[
+"5",
+"esatto",
+"Austin",
+"certo"
+],
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "protagonista? confermare attraversa Uailer Bili. Penn assegnato usanza simon. ",
+"attesi": [
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+],
+[
+"6",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"7",
+"esatto",
+"Penn",
+"forse"
+]
+]
+},
+{
+"testo": "Greis? nigeriano particolarmente. camille schiera. Billie uova? Appiah Penu, ",
+"attesi": [
+[
+"14",
+"esatto",
+"Billie",
+"certo"
+],
+[
+"6",
+"somiglianza",
+"Greis",
+"certo"
+]
+]
+},
+{
+"testo": "ambizione prenota? Ganon Sara, deroga? Keit. pc coach? Grace. ",
+"attesi": [
+[
+"0",
+"suono",
+"Keit",
+"certo"
+],
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"6",
+"esatto",
+"Grace",
+"certo"
+]
+]
+},
+{
+"testo": "troviamo? tutelare? natalie. municipio. danneggia Dennison individuare Ganon, basi ",
+"attesi": [
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"5",
+"esatto",
+"Dennison",
+"certo"
+]
+]
+},
+{
+"testo": "two Keit Todd, time have ridosso? Denisoi. esperimenti, Keit, ",
+"attesi": [
+[
+"0",
+"suono",
+"Keit",
+"certo"
+],
+[
+"5",
+"somiglianza",
+"Denisoi",
+"certo"
+],
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+]
+]
+},
+{
+"testo": "Billii? Saro, Apiu? impegnarsa. istanze Todd, tradizionali, sarà Cate. ",
+"attesi": [
+[
+"0",
+"suono",
+"Cate",
+"certo"
+],
+[
+"14",
+"somiglianza",
+"Billii",
+"certo"
+],
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+]
+]
+},
+{
+"testo": "fidati cercheremo Rosa. Hayford Howard? Austin, Stuart. pronta allarmi. ",
+"attesi": [
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+],
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+],
+[
+"5",
+"esatto",
+"Austin",
+"certo"
+]
+]
+},
+{
+"testo": "passeggero, Keii arancia identifica convincerlo, istruito brividi totalita. Nicol? ",
+"attesi": [
+[
+"4",
+"esatto",
+"Nicol",
+"certo"
+]
+]
+},
+{
+"testo": "Grace. Trowbridge, Appiah. gilberta studiate Ganon. pericolosa, fingendo Apiu, ",
+"attesi": [
+[
+"14",
+"esatto",
+"Appiah",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"4",
+"esatto",
+"Trowbridge",
+"certo"
+],
+[
+"6",
+"esatto",
+"Grace",
+"certo"
+]
+]
+},
+{
+"testo": "rovinando, consultazione? accese parlarci. tt Roylin. cessione provviste? Bili? ",
+"attesi": [
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+],
+[
+"8",
+"esatto",
+"Roylin",
+"certo"
+]
+]
+},
+{
+"testo": "Uailer frusta vicine firewall? arrende Todd Cate? Denison assistito ",
+"attesi": [
+[
+"0",
+"suono",
+"Cate",
+"certo"
+],
+[
+"5",
+"suono",
+"Denison",
+"certo"
+],
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+]
+]
+},
+{
+"testo": "angolu? giocato picchiato Toda? mantra. Cate vv tutela, Hal. ",
+"attesi": [
+[
+"0",
+"suono",
+"Cate",
+"certo"
+],
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+]
+]
+},
+{
+"testo": "explorer Billie? facolta, cacao Ganon? attuali Sara Heiford contemporaneo ",
+"attesi": [
+[
+"14",
+"esatto",
+"Billie",
+"certo"
+],
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Sara Heiford",
+"certo"
+]
+]
+},
+{
+"testo": "Hayfora. riconoscibile? Howard fashion grano mediocra? severo? Denison fumetti? ",
+"attesi": [
+[
+"3",
+"somiglianza",
+"Hayfora",
+"certo"
+],
+[
+"5",
+"suono",
+"Denison",
+"certo"
+]
+]
+},
+{
+"testo": "Hal artigianale validi? frontiere, rido im, Nicoi Bile saro. ",
+"attesi": [
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"14",
+"somiglianza",
+"Bile",
+"certo"
+],
+[
+"4",
+"somiglianza",
+"Nicoi",
+"certo"
+]
+]
+},
+{
+"testo": "eu Margarea aprire. Rayburn Àustin davia. Uailer Keit? Stuart ",
+"attesi": [
+[
+"0",
+"suono",
+"Keit",
+"certo"
+],
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+],
+[
+"5",
+"esatto",
+"Àustin",
+"certo"
+],
+[
+"8",
+"somiglianza",
+"Margarea",
+"certo"
+],
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "violazione? year. Uailer Denison calmare scadenze elia sub, Hayford, ",
+"attesi": [
+[
+"3",
+"esatto",
+"Hayford",
+"certo"
+],
+[
+"5",
+"suono",
+"Denison",
+"certo"
+]
+]
+},
+{
+"testo": "toglie. Denison. contu decade? Rosa divorziato Kate, Tode edilizi ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+],
+[
+"5",
+"suono",
+"Denison",
+"certo"
+]
+]
+},
+{
+"testo": "appendere dovevano, Margaret sveglia? consumo fronti. Rosa glieli Margaret ",
+"attesi": [
+[
+"8",
+"esatto",
+"Margaret",
+"certo"
+]
+]
+},
+{
+"testo": "fata, nicole. Hayford, combinato siviglia, st, arduo, esatti, pensavi, ",
+"attesi": [
+[
+"3",
+"esatto",
+"Hayford",
+"certo"
+]
+]
+},
+{
+"testo": "seminari Kate. architetture? gay? colmare. Àustin? sentito. gli cofano ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+],
+[
+"5",
+"esatto",
+"Àustin",
+"certo"
+]
+]
+},
+{
+"testo": "Rosa. Margarei parita fautori Hayforu giustino Wyler? Hal? Rosa ",
+"attesi": [
+[
+"0",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Hayforu",
+"certo"
+],
+[
+"8",
+"somiglianza",
+"Margarei",
+"certo"
+]
+]
+},
+{
+"testo": "omofobi? Apia Uailer Sara Rosa conosciute? confronta. Trowbridge italiani? ",
+"attesi": [
+[
+"14",
+"suono",
+"Apia",
+"certo"
+],
+[
+"21",
+"esatto",
+"Sara Rosa",
+"certo"
+],
+[
+"4",
+"esatto",
+"Trowbridge",
+"certo"
+]
+]
+},
+{
+"testo": "Keit Ganon? prostata florida. indizio palmo, mutamenti Stiuart, Penn ",
+"attesi": [
+[
+"0",
+"suono",
+"Keit",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Stiuart",
+"certo"
+],
+[
+"6",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"7",
+"esatto",
+"Penn",
+"forse"
+]
+]
+},
+{
+"testo": "tipico Hal Sara Bili difendendo Denisoi rilevare? Trobridge avvenuto ",
+"attesi": [
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+],
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"4",
+"somiglianza",
+"Trobridge",
+"certo"
+],
+[
+"5",
+"somiglianza",
+"Denisoi",
+"certo"
+]
+]
+},
+{
+"testo": "Dennison? accreditata palestinese Sare, identificano. Park. Uailer ba. calare ",
+"attesi": [
+[
+"2",
+"esatto",
+"Park",
+"certo"
+],
+[
+"5",
+"esatto",
+"Dennison",
+"certo"
+]
+]
+},
+{
+"testo": "petizione? scendono. Margareo? trascrizione, terminologia, nobile? camicia? sentirmi corde ",
+"attesi": [
+[
+"8",
+"somiglianza",
+"Margareo",
+"certo"
+]
+]
+},
+{
+"testo": "scavi bollo Trowbridge, suggerimento cera. Kate. accadesse? ceca Margaret ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+],
+[
+"4",
+"esatto",
+"Trowbridge",
+"certo"
+],
+[
+"8",
+"esatto",
+"Margaret",
+"certo"
+]
+]
+},
+{
+"testo": "Grace indotto ricorrenda, accorge. Rosa eroice. amoroso crimine Sara ",
+"attesi": [
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"6",
+"esatto",
+"Grace",
+"certo"
+]
+]
+},
+{
+"testo": "Nicol Eidra texas? Libby, recita, Reiburn Kate ragusa Ganon. ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+],
+[
+"2",
+"esatto",
+"Eidra",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"4",
+"esatto",
+"Nicol",
+"certo"
+],
+[
+"9",
+"somiglianza",
+"Reiburn",
+"certo"
+]
+]
+},
+{
+"testo": "Wyler. Nora legittime, desktop frammentazione, cruz. patetica, rafael? Grace ",
+"attesi": [
+[
+"0",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"1",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"6",
+"esatto",
+"Grace",
+"certo"
+]
+]
+},
+{
+"testo": "interruzioni patrimonia camille Todd soldato rappresentati adottano. civilta? hitler ",
+"attesi": [
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+]
+]
+},
+{
+"testo": "muoia? insopportabili Libby, inseguito? gallo stavolto. Trowbridga Apia Stuart. ",
+"attesi": [
+[
+"14",
+"suono",
+"Apia",
+"certo"
+],
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+],
+[
+"4",
+"somiglianza",
+"Trowbridga",
+"certo"
+]
+]
+},
+{
+"testo": "mantello. dimostrarlo Rosa elimina, abortire? Uailer primavera, Trowbridge. stra, ",
+"attesi": [
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+],
+[
+"4",
+"esatto",
+"Trowbridge",
+"certo"
+]
+]
+},
+{
+"testo": "generare, Stuart? dimostrano, Àustin Denison Rose? bambina, mosse veneziana? ",
+"attesi": [
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+],
+[
+"5",
+"esatto",
+"Àustin",
+"certo"
+]
+]
+},
+{
+"testo": "Reiburn. Stiuart sperimentato Lydie celebrazione? Howard? infastidisce Nora, creano ",
+"attesi": [
+[
+"3",
+"somiglianza",
+"Stiuart",
+"certo"
+],
+[
+"9",
+"somiglianza",
+"Reiburn",
+"certo"
+]
+]
+},
+{
+"testo": "Heifori. psicologo ong iso, storia classificate Todd. superati. Grace. ",
+"attesi": [
+[
+"6",
+"esatto",
+"Grace",
+"certo"
+],
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+]
+]
+},
+{
+"testo": "attaccano, Ganon trucchi Hayford, quattordici Trowbridge. morsa. caritas Rayburn ",
+"attesi": [
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"3",
+"esatto",
+"Hayford",
+"certo"
+],
+[
+"4",
+"esatto",
+"Trowbridge",
+"certo"
+],
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "Nicol. argento? Park Billie Kate? lavagna? Apia. macchinetta indossava ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+],
+[
+"14",
+"esatto",
+"Billie",
+"certo"
+],
+[
+"4",
+"esatto",
+"Nicol",
+"certo"
+]
+]
+},
+{
+"testo": "giustiziato corso. arduo, peso? incostituzionale? luciana salari ammazzati ricche ",
+"attesi": []
+},
+{
+"testo": "casale costantino Austin nati? spinte? munito intendesse vigenti elettricita ",
+"attesi": [
+[
+"5",
+"esatto",
+"Austin",
+"certo"
+]
+]
+},
+{
+"testo": "ammette, emblema facebook? paradossalmente, Ganon Àustin Ganon? regista Eidra. ",
+"attesi": [
+[
+"2",
+"esatto",
+"Eidra",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"5",
+"esatto",
+"Àustin",
+"certo"
+]
+]
+},
+{
+"testo": "fondamenta concorso? Kate ace Trobridge Wyler, foro Ganon african? ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+],
+[
+"1",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"4",
+"somiglianza",
+"Trobridge",
+"certo"
+]
+]
+},
+{
+"testo": "pili? volontario Todd? airlines neppure. insostenibile. marittimi Ganon asiatice ",
+"attesi": [
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+]
+]
+},
+{
+"testo": "indovinare. averci Howard selvaticu allen Stuart, annua? Dennison. comprendeva ",
+"attesi": [
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+],
+[
+"5",
+"esatto",
+"Dennison",
+"certo"
+]
+]
+},
+{
+"testo": "Rosa Rayburn? raccomandata, Kate stabilendo Wyler portarsi, Cate? Hayford. ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+],
+[
+"1",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"3",
+"esatto",
+"Hayford",
+"certo"
+],
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "wie? aggiungerei Penn? depositi Park Stuart edilizio. popolari cristiano ",
+"attesi": [
+[
+"2",
+"esatto",
+"Park",
+"certo"
+],
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+],
+[
+"6",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"7",
+"esatto",
+"Penn",
+"forse"
+]
+]
+},
+{
+"testo": "Nora, atta? Wyler, monti Uailer opportune Cate bud Stuart, ",
+"attesi": [
+[
+"0",
+"suono",
+"Cate",
+"certo"
+],
+[
+"1",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+]
+]
+},
+{
+"testo": "gravemente Nicol? Billie Kate? mediche palesemente pubblicitario. maesta Bili. ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+],
+[
+"14",
+"esatto",
+"Billie",
+"certo"
+],
+[
+"4",
+"esatto",
+"Nicol",
+"certo"
+]
+]
+},
+{
+"testo": "saltando. affascinante, spavento. autostrade? vicario? ricaricare, accennato? proposito. ricopre ",
+"attesi": []
+},
+{
+"testo": "ribadire. Lydia, individui? xv. magro friday. abita difeso? Lydia, ",
+"attesi": []
+},
+{
+"testo": "funzionano Uailer? ria rovinato Billie ucciso Heiford galilei redini ",
+"attesi": [
+[
+"14",
+"esatto",
+"Billie",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Heiford",
+"certo"
+]
+]
+},
+{
+"testo": "paradigma europa. praga? cordone Roylin anna. Denison, gerarchie banchieri, ",
+"attesi": [
+[
+"5",
+"suono",
+"Denison",
+"certo"
+],
+[
+"8",
+"esatto",
+"Roylin",
+"certo"
+]
+]
+},
+{
+"testo": "Ganon pelli Ganoi marxista. anonimato? Pena? Trowbridge sempre? derivantu? ",
+"attesi": [
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"4",
+"esatto",
+"Trowbridge",
+"certo"
+]
+]
+},
+{
+"testo": "comportare diverse Dennison? latinu? Heiford stand? contratto Sara Hayfore? ",
+"attesi": [
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Heiford",
+"certo"
+],
+[
+"5",
+"esatto",
+"Dennison",
+"certo"
+]
+]
+},
+{
+"testo": "Rayburn consegnato, sente, Trowbridge, ferrovia Kate zingaretti girl uva ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+],
+[
+"4",
+"esatto",
+"Trowbridge",
+"certo"
+],
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "Uailer, eccesso deputata. potabile monza decreto avvertimento Rayburn. bimba ",
+"attesi": [
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "introduce soros? monde? ritrovamento sarà vibrazione analista. diplomatici. were. ",
+"attesi": []
+},
+{
+"testo": "piattaforme Dennison. ordinaria mutamenti Dennison. Keit politici scambi. rappresentativo, ",
+"attesi": [
+[
+"0",
+"suono",
+"Keit",
+"certo"
+],
+[
+"5",
+"esatto",
+"Dennison",
+"certo"
+]
+]
+},
+{
+"testo": "rapidamente. imprenditore, Keit Roylin materasso, Denisoe Àustin? repentaglio Margaree ",
+"attesi": [
+[
+"0",
+"suono",
+"Keit",
+"certo"
+],
+[
+"5",
+"esatto",
+"Àustin",
+"certo"
+],
+[
+"8",
+"esatto",
+"Roylin",
+"certo"
+]
+]
+},
+{
+"testo": "Appiah virtu, Sara, tv cadendo? stanziata spostati psicosi. Grace ",
+"attesi": [
+[
+"14",
+"esatto",
+"Appiah",
+"certo"
+],
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"6",
+"esatto",
+"Grace",
+"certo"
+]
+]
+},
+{
+"testo": "Rosa diventi? prenderme Ganon. Wylee? Àustin Penn Sara? Nore? ",
+"attesi": [
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"5",
+"esatto",
+"Àustin",
+"certo"
+],
+[
+"6",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"7",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"9",
+"somiglianza",
+"Wylee",
+"certo"
+]
+]
+},
+{
+"testo": "head? Cate giurati, ricordarlo Reiburn, Austin marty aerei alleati, ",
+"attesi": [
+[
+"0",
+"suono",
+"Cate",
+"certo"
+],
+[
+"5",
+"esatto",
+"Austin",
+"certo"
+],
+[
+"9",
+"somiglianza",
+"Reiburn",
+"certo"
+]
+]
+},
+{
+"testo": "coalizione, rigenerazione. sterminio naturale? misericordia Toda. agnelli? gara spontaneita ",
+"attesi": []
+},
+{
+"testo": "igienico Sara Rosu Nora? lontana, Trobridge. piega Bili Bili. ",
+"attesi": [
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+],
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"4",
+"somiglianza",
+"Trobridge",
+"certo"
+]
+]
+},
+{
+"testo": "antenna. Heiford dosso Dennison, Cate? risolvere. salta, Nicol canti? ",
+"attesi": [
+[
+"0",
+"suono",
+"Cate",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Heiford",
+"certo"
+],
+[
+"4",
+"esatto",
+"Nicol",
+"certo"
+],
+[
+"5",
+"esatto",
+"Dennison",
+"certo"
+]
+]
+},
+{
+"testo": "dettagli, nominata passeggiate dirsi, sarà recentemente, tab regioni? destinazione ",
+"attesi": []
+},
+{
+"testo": "contemporaneamente Bila Libby. Apia Eidre, risponde regolaziona, straziante Hal? ",
+"attesi": [
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"14",
+"suono",
+"Apia",
+"certo"
+],
+[
+"2",
+"somiglianza",
+"Eidre",
+"certo"
+]
+]
+},
+{
+"testo": "michael qualifiche natale Howard Penn, lavorativi? Trobridge? adorabile Hayford, ",
+"attesi": [
+[
+"3",
+"esatto",
+"Hayford",
+"certo"
+],
+[
+"4",
+"somiglianza",
+"Trobridge",
+"certo"
+],
+[
+"6",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"7",
+"esatto",
+"Penn",
+"forse"
+]
+]
+},
+{
+"testo": "Eidra umana, Appiah oramai Nicol Austin drone Todd Ganoo ",
+"attesi": [
+[
+"14",
+"esatto",
+"Appiah",
+"certo"
+],
+[
+"2",
+"esatto",
+"Eidra",
+"certo"
+],
+[
+"4",
+"esatto",
+"Nicol",
+"certo"
+],
+[
+"5",
+"esatto",
+"Austin",
+"certo"
+],
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+]
+]
+},
+{
+"testo": "vulcanica, odiare Sara? Stiuart? Sara, Todd puerto interesse raccolse ",
+"attesi": [
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Stiuart",
+"certo"
+],
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+]
+]
+},
+{
+"testo": "interviene? caso essendo, Stiuart sostenendo Appiah occupiamo vago bastoni ",
+"attesi": [
+[
+"14",
+"esatto",
+"Appiah",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Stiuart",
+"certo"
+]
+]
+},
+{
+"testo": "proclami, Trowbridge Nicol juventus Greis mattarella incolumita? accadra Ganon. ",
+"attesi": [
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"4",
+"esatto",
+"Nicol",
+"certo"
+],
+[
+"6",
+"somiglianza",
+"Greis",
+"certo"
+]
+]
+},
+{
+"testo": "facendolo? Howard. Appiah, Billie ionu Hayford. Penn? nata avervi ",
+"attesi": [
+[
+"14",
+"esatto",
+"Billie",
+"certo"
+],
+[
+"3",
+"esatto",
+"Hayford",
+"certo"
+],
+[
+"6",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"7",
+"esatto",
+"Penn",
+"forse"
+]
+]
+},
+{
+"testo": "erba? forestale Trobridge cooperazione? avvelenato, aggiungendo mischia, pasqua, parma ",
+"attesi": [
+[
+"4",
+"somiglianza",
+"Trobridge",
+"certo"
+]
+]
+},
+{
+"testo": "Todd. Nora Stuart. meno, Heiford allontanarsi, samuel? daro Apia ",
+"attesi": [
+[
+"14",
+"suono",
+"Apia",
+"certo"
+],
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+],
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+]
+]
+},
+{
+"testo": "ritenuti, finiranno, allergia, trattative claudio. Rosa. altissimo Hayford ventennio ",
+"attesi": [
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+],
+[
+"3",
+"esatto",
+"Hayford",
+"certo"
+]
+]
+},
+{
+"testo": "razzi Nora holmeo vergognarsi ministro? Nora ariel, offerto cosmici, ",
+"attesi": []
+},
+{
+"testo": "Dennisoi gioacchino. proiettato. rimasero. lotteria fotografare sele sponsor Nicoe ",
+"attesi": [
+[
+"4",
+"somiglianza",
+"Nicoe",
+"certo"
+],
+[
+"5",
+"somiglianza",
+"Dennisoi",
+"certo"
+]
+]
+},
+{
+"testo": "artt? signor quanto made Àustin Nora, aids Denison Margaret. ",
+"attesi": [
+[
+"5",
+"esatto",
+"Àustin",
+"certo"
+],
+[
+"8",
+"esatto",
+"Margaret",
+"certo"
+]
+]
+},
+{
+"testo": "Ganon, contemporaneo Hal. occupanti. Ganon? Libby Rosa cardinali. fisse? ",
+"attesi": [
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+]
+]
+},
+{
+"testo": "congresso. Grace romantici battito track Greis Dennison Greis, pare, ",
+"attesi": [
+[
+"5",
+"esatto",
+"Dennison",
+"certo"
+],
+[
+"6",
+"esatto",
+"Grace",
+"certo"
+]
+]
+},
+{
+"testo": "previo? Ganon, portoghesi, Trowbridge? Roso Howaro culla. tratto. costretti ",
+"attesi": [
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"4",
+"esatto",
+"Trowbridge",
+"certo"
+]
+]
+},
+{
+"testo": "Libby. stirpe segnato vattene lettura Sara resistenze? Ganon. Hal ",
+"attesi": [
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+]
+]
+},
+{
+"testo": "vivo Kate Keit Libby? fico linguistico burke organizzativa incidente. ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+]
+]
+},
+{
+"testo": "Howard. breccia. articolatu, effettivi devastanti particolare opinioni? Ganon ricorrono, ",
+"attesi": [
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+]
+]
+},
+{
+"testo": "sarà. circoli? malissimo Austin Dennisou? bistecce. Park Margarea. azzurre, ",
+"attesi": [
+[
+"5",
+"esatto",
+"Austin",
+"certo"
+],
+[
+"8",
+"somiglianza",
+"Margarea",
+"certo"
+]
+]
+},
+{
+"testo": "Hal addormentati, buio dite redini Libby? trascinare, sottolineando Rayburn ",
+"attesi": [
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "Todd recenti? azioni colpite, passerella, Eidra compie pilastro armstrong, ",
+"attesi": [
+[
+"2",
+"esatto",
+"Eidra",
+"certo"
+],
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+]
+]
+},
+{
+"testo": "ritornano. valente? Reiburn? Sara, Trobridge. orale? modalita tizio, gratuita, ",
+"attesi": [
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"4",
+"somiglianza",
+"Trobridge",
+"certo"
+],
+[
+"9",
+"somiglianza",
+"Reiburn",
+"certo"
+]
+]
+},
+{
+"testo": "volu? Roylin, Grace Penn? profondi. plus? Austin, dica Stiuart ",
+"attesi": [
+[
+"3",
+"somiglianza",
+"Stiuart",
+"certo"
+],
+[
+"5",
+"esatto",
+"Austin",
+"certo"
+],
+[
+"6",
+"esatto",
+"Grace Penn",
+"certo"
+],
+[
+"8",
+"esatto",
+"Roylin",
+"certo"
+]
+]
+},
+{
+"testo": "temi Heiford, chiudere magnetica caritas Denison Trowbridge. Reiburn incerto? ",
+"attesi": [
+[
+"3",
+"somiglianza",
+"Heiford",
+"certo"
+],
+[
+"4",
+"esatto",
+"Trowbridge",
+"certo"
+],
+[
+"5",
+"suono",
+"Denison",
+"certo"
+],
+[
+"9",
+"somiglianza",
+"Reiburn",
+"certo"
+]
+]
+},
+{
+"testo": "gesso canti apparentemente? display Keit? Rayburn Todd. padrona scarpa ",
+"attesi": [
+[
+"0",
+"suono",
+"Keit",
+"certo"
+],
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+],
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "Uailer, aneddoto ripeti? Rayburn Rayburn. macchia Nora, nn Uailer ",
+"attesi": [
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "Libby Wyler razionali precisamente Heiford. Ganon Margaret riparazione deborah. ",
+"attesi": [
+[
+"0",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"1",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Heiford",
+"certo"
+],
+[
+"8",
+"esatto",
+"Margaret",
+"certo"
+]
+]
+},
+{
+"testo": "frocio, dimentica? tossico Heiford? ingrediente, Ganon Uailer. bionda? Eidre. ",
+"attesi": [
+[
+"2",
+"somiglianza",
+"Eidre",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Heiford",
+"certo"
+]
+]
+},
+{
+"testo": "risorse? Howard. fedele prenotare. Greis ironico ff, morales Billie ",
+"attesi": [
+[
+"14",
+"esatto",
+"Billie",
+"certo"
+],
+[
+"6",
+"somiglianza",
+"Greis",
+"certo"
+]
+]
+},
+{
+"testo": "Hao, filtrare posatu motivare. Ganon moltissime Ganon sparire Margarea ",
+"attesi": [
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"8",
+"somiglianza",
+"Margarea",
+"certo"
+]
+]
+},
+{
+"testo": "demenza, Rosa, fondamentalmente? Wyler ammirare? Trowbridge Appiah. rodriguez, diciottesimo ",
+"attesi": [
+[
+"0",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"1",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"14",
+"esatto",
+"Appiah",
+"certo"
+],
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+],
+[
+"4",
+"esatto",
+"Trowbridge",
+"certo"
+]
+]
+},
+{
+"testo": "dipende Lydia, Rayburn distanza, ottime. dato? capace arrivano vivra, ",
+"attesi": [
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "Apia Grace? Hayford Libby. Rayburn sarà? watson Park Reiburn, ",
+"attesi": [
+[
+"14",
+"suono",
+"Apia",
+"certo"
+],
+[
+"2",
+"esatto",
+"Park",
+"certo"
+],
+[
+"3",
+"esatto",
+"Hayford",
+"certo"
+],
+[
+"6",
+"esatto",
+"Grace",
+"certo"
+],
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "operatori. percepita adeguata sostituiti. take? immaginando. Bili gratis, industriale ",
+"attesi": [
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+]
+]
+},
+{
+"testo": "Kate. Rosa vacanza. esco thompson, Rosa, vegetariana, imperfezioni assegnata, ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+],
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+]
+]
+},
+{
+"testo": "mostrare presunti diminuisce Todd vedo Dennison, Stiuart Reiburn Stuart. ",
+"attesi": [
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+],
+[
+"5",
+"esatto",
+"Dennison",
+"certo"
+],
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+],
+[
+"9",
+"somiglianza",
+"Reiburn",
+"certo"
+]
+]
+},
+{
+"testo": "Sara. Kate, salta portogallo. Sara prefazione? Trowbridge, scomparsi alpino ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+],
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"4",
+"esatto",
+"Trowbridge",
+"certo"
+]
+]
+},
+{
+"testo": "filosofico? battaglie clarke apportate? cantato Heiford medaglia. Reiburn, Cate ",
+"attesi": [
+[
+"0",
+"suono",
+"Cate",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Heiford",
+"certo"
+],
+[
+"9",
+"somiglianza",
+"Reiburn",
+"certo"
+]
+]
+},
+{
+"testo": "racchiude partenze volare Lydia Wyler. Rosa. Stuart? censurato Park? ",
+"attesi": [
+[
+"0",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"1",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"2",
+"esatto",
+"Park",
+"certo"
+],
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+],
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+]
+]
+},
+{
+"testo": "capisce Margaret. Stuart forza? feroci. Hal Greis abitave, corsie? ",
+"attesi": [
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+],
+[
+"6",
+"somiglianza",
+"Greis",
+"certo"
+],
+[
+"8",
+"esatto",
+"Margaret",
+"certo"
+]
+]
+},
+{
+"testo": "retro Penn ingenua? italian, borde, seguende proprietari, monache? bidone ",
+"attesi": [
+[
+"6",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"7",
+"esatto",
+"Penn",
+"forse"
+]
+]
+},
+{
+"testo": "limitato? colin? Keit preparate. cataloghi costituzione Trowbridge. annunci slovacchia. ",
+"attesi": [
+[
+"0",
+"suono",
+"Keit",
+"certo"
+],
+[
+"4",
+"esatto",
+"Trowbridge",
+"certo"
+]
+]
+},
+{
+"testo": "fretta posseduta Greis manfredo alias Stuart, Apia Eidra montenegro ",
+"attesi": [
+[
+"14",
+"suono",
+"Apia",
+"certo"
+],
+[
+"2",
+"esatto",
+"Eidra",
+"certo"
+],
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+],
+[
+"6",
+"somiglianza",
+"Greis",
+"certo"
+]
+]
+},
+{
+"testo": "inserire. Austin, queen politics. cartoline. obiezione? antonella? Penn Rosa, ",
+"attesi": [
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+],
+[
+"5",
+"esatto",
+"Austin",
+"certo"
+],
+[
+"6",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"7",
+"esatto",
+"Penn",
+"forse"
+]
+]
+},
+{
+"testo": "notti cliccando, Rayburn Eidra atte goti, white tranquilli guai ",
+"attesi": [
+[
+"15",
+"esatto",
+"white",
+"forse"
+],
+[
+"16",
+"esatto",
+"white",
+"forse"
+],
+[
+"2",
+"esatto",
+"Eidra",
+"certo"
+],
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "leslie Rayburn? Austin? dan punto parrocchiale, Rosa Nicol. pellicola ",
+"attesi": [
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+],
+[
+"4",
+"esatto",
+"Nicol",
+"certo"
+],
+[
+"5",
+"esatto",
+"Austin",
+"certo"
+],
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "accelerazione? costava? Uailer? precario, appalto? fuochi giudicandi, Rayburn. granda ",
+"attesi": [
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "progettandi war Rosa tamburi Bili trovave ditta Dennison? operaio ",
+"attesi": [
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+],
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+],
+[
+"5",
+"esatto",
+"Dennison",
+"certo"
+]
+]
+},
+{
+"testo": "sarà? tombo? Roylio? sospettato. Wyler? credi architettonici? suscita, Sara ",
+"attesi": [
+[
+"0",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"1",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"8",
+"somiglianza",
+"Roylio",
+"certo"
+]
+]
+},
+{
+"testo": "sicurezza? avanzata, compagni. sedile quindi. utilizzando Howard Dennison, facilita. ",
+"attesi": [
+[
+"5",
+"esatto",
+"Dennison",
+"certo"
+]
+]
+},
+{
+"testo": "sense Margaret. dara. marcelli amavo, Trowbridgi. Appiao, gotica Ganon. ",
+"attesi": [
+[
+"14",
+"somiglianza",
+"Appiao",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"4",
+"somiglianza",
+"Trowbridgi",
+"certo"
+],
+[
+"8",
+"esatto",
+"Margaret",
+"certo"
+]
+]
+},
+{
+"testo": "Austin vasco Reiburn Stuart, Billie? deciso alleata Dennison. Park ",
+"attesi": [
+[
+"14",
+"esatto",
+"Billie",
+"certo"
+],
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+],
+[
+"5",
+"esatto",
+"Austin",
+"certo"
+],
+[
+"9",
+"somiglianza",
+"Reiburn",
+"certo"
+]
+]
+},
+{
+"testo": "Hal? moschea adrenalina garantito, Rosa cosiddetti. atleti javier, forli ",
+"attesi": [
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+]
+]
+},
+{
+"testo": "pei, ricorrere cospetto Apio? Eidra. Denison, simona Nora ann, ",
+"attesi": [
+[
+"2",
+"esatto",
+"Eidra",
+"certo"
+],
+[
+"5",
+"suono",
+"Denison",
+"certo"
+]
+]
+},
+{
+"testo": "passa, verificare? Todd Todd? obbligazioni. emerson Hal Trowbridge chad ",
+"attesi": [
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"4",
+"esatto",
+"Trowbridge",
+"certo"
+],
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+]
+]
+},
+{
+"testo": "limito Hal soffro Kate mills. cento atmosfere fiori Dennison, ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+],
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"5",
+"esatto",
+"Dennison",
+"certo"
+]
+]
+},
+{
+"testo": "Hal, determinare, verrebbe. Eidra Hal distrutte? viala? Grace cotone? ",
+"attesi": [
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"2",
+"esatto",
+"Eidra",
+"certo"
+],
+[
+"6",
+"esatto",
+"Grace",
+"certo"
+]
+]
+},
+{
+"testo": "attribuiti? israeliana. Park colomba, Billie stronzi. Libby combinazione. parecchie? ",
+"attesi": [
+[
+"14",
+"esatto",
+"Billie",
+"certo"
+]
+]
+},
+{
+"testo": "Bila, fun Roylin Rayburn, occupate? intimu. generosi presidenziali Cate? ",
+"attesi": [
+[
+"0",
+"suono",
+"Cate",
+"certo"
+],
+[
+"8",
+"esatto",
+"Roylin",
+"certo"
+],
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "Austin, sm marzo. Hai remoti combattuto perfettu. rigide, Stuart. ",
+"attesi": [
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+],
+[
+"5",
+"esatto",
+"Austin",
+"certo"
+]
+]
+},
+{
+"testo": "cancelliere? inchiesta conferisce Cate, Uailer Rosa, Appiah. Libby? finestra. ",
+"attesi": [
+[
+"0",
+"suono",
+"Cate",
+"certo"
+],
+[
+"14",
+"esatto",
+"Appiah",
+"certo"
+],
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+]
+]
+},
+{
+"testo": "galeazzo? Todd matite. Nora. Howard ace Grace Rosa esibisce? ",
+"attesi": [
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+],
+[
+"6",
+"esatto",
+"Grace",
+"certo"
+],
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+]
+]
+},
+{
+"testo": "collega risate Heiford, siciliano Graci Kati? transgender noto Bilu ",
+"attesi": [
+[
+"3",
+"somiglianza",
+"Heiford",
+"certo"
+],
+[
+"6",
+"somiglianza",
+"Graci",
+"certo"
+]
+]
+},
+{
+"testo": "Heiford pare? soffitta. ma. Rayburn? piatta alain ruote? seguiranno ",
+"attesi": [
+[
+"3",
+"somiglianza",
+"Heiford",
+"certo"
+],
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "chloe biennale, Denison Cate. Todd Ganon. book Bili, Nicol, ",
+"attesi": [
+[
+"0",
+"suono",
+"Cate",
+"certo"
+],
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"4",
+"esatto",
+"Nicol",
+"certo"
+],
+[
+"5",
+"suono",
+"Denison",
+"certo"
+],
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+]
+]
+},
+{
+"testo": "regolano? sarà. parla, scorta. Todd Dennison? expo mostro Appiah ",
+"attesi": [
+[
+"14",
+"esatto",
+"Appiah",
+"certo"
+],
+[
+"5",
+"esatto",
+"Dennison",
+"certo"
+],
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+]
+]
+},
+{
+"testo": "Wyler? Trobridge? Trowbridgu, Rosa regala Roylio cimitero aperto, accorgi ",
+"attesi": [
+[
+"0",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"1",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+],
+[
+"4",
+"somiglianza",
+"Trobridge",
+"certo"
+],
+[
+"8",
+"somiglianza",
+"Roylio",
+"certo"
+]
+]
+},
+{
+"testo": "Bili. proveniru, milione, Todd noir. delibera Cate gomme condotti ",
+"attesi": [
+[
+"0",
+"suono",
+"Cate",
+"certo"
+],
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+],
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+]
+]
+},
+{
+"testo": "damu? Penn, perdona. girava biologica marsale Howard Rosa? dicesse. ",
+"attesi": [
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+],
+[
+"6",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"7",
+"esatto",
+"Penn",
+"forse"
+]
+]
+},
+{
+"testo": "Kate Apia appositi poter dette copio, gravemente Todd avorio ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+],
+[
+"14",
+"suono",
+"Apia",
+"certo"
+],
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+]
+]
+},
+{
+"testo": "Howard, Keia, reti. Penn kindlo, Graco strategico? Bili Hal, ",
+"attesi": [
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+],
+[
+"6",
+"somiglianza",
+"Graco",
+"certo"
+],
+[
+"7",
+"esatto",
+"Penn",
+"forse"
+]
+]
+},
+{
+"testo": "Ganoe ebbero. Sara? Billie attiva razzialo, Keit? Nora metter, ",
+"attesi": [
+[
+"0",
+"suono",
+"Keit",
+"certo"
+],
+[
+"14",
+"esatto",
+"Billie",
+"certo"
+],
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"24",
+"somiglianza",
+"Ganoe",
+"certo"
+]
+]
+},
+{
+"testo": "Nora modificando arrabbiato? Eidra paua, occorrono Austin, urbanistico triplice ",
+"attesi": [
+[
+"2",
+"esatto",
+"Eidra",
+"certo"
+],
+[
+"5",
+"esatto",
+"Austin",
+"certo"
+]
+]
+},
+{
+"testo": "informazioni xi Kate. ritirati, Nicol idiota. banchiere, confini. abituati ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+],
+[
+"4",
+"esatto",
+"Nicol",
+"certo"
+]
+]
+},
+{
+"testo": "accusata education Todd Cate. correggere? Park frammento, accreditato fashion ",
+"attesi": [
+[
+"0",
+"suono",
+"Cate",
+"certo"
+],
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+]
+]
+},
+{
+"testo": "tolleranza stazione Ganon, vote, ritengono? clone, Greis, Nicol rappresaglia? ",
+"attesi": [
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"4",
+"esatto",
+"Nicol",
+"certo"
+],
+[
+"6",
+"somiglianza",
+"Greis",
+"certo"
+]
+]
+},
+{
+"testo": "clamoroso Denison, mercenario, Apia convinti sente. medusa, Austin porsi ",
+"attesi": [
+[
+"14",
+"suono",
+"Apia",
+"certo"
+],
+[
+"5",
+"esatto",
+"Austin",
+"certo"
+]
+]
+},
+{
+"testo": "risiedono riconosci zitta. complicata. Sara? considerevolo eye, Heiford? Denison ",
+"attesi": [
+[
+"21",
+"esatto",
+"Sara",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Heiford",
+"certo"
+],
+[
+"5",
+"suono",
+"Denison",
+"certo"
+]
+]
+},
+{
+"testo": "ira. toni klein fiducia batte Kate, fratelli, Bili Dennison ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+],
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+],
+[
+"5",
+"esatto",
+"Dennison",
+"certo"
+]
+]
+},
+{
+"testo": "fegato? Rosa? sdegno. Todd. Nora? Cate? foto Nicol faresti, ",
+"attesi": [
+[
+"0",
+"suono",
+"Cate",
+"certo"
+],
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+],
+[
+"4",
+"esatto",
+"Nicol",
+"certo"
+],
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+]
+]
+},
+{
+"testo": "reperibili Hayford, infastidito pompe ambizione, verme girate sarcastico Lydia, ",
+"attesi": [
+[
+"3",
+"esatto",
+"Hayford",
+"certo"
+]
+]
+},
+{
+"testo": "Stuara informativa Billiu. Sara Grace? Uailer? Trobridgu, Nora supportare ",
+"attesi": [
+[
+"14",
+"somiglianza",
+"Billiu",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Stuara",
+"certo"
+],
+[
+"4",
+"somiglianza",
+"Trobridgu",
+"certo"
+],
+[
+"6",
+"esatto",
+"Grace",
+"certo"
+]
+]
+},
+{
+"testo": "Àustin. Dennisoe logistica vasche, Park, Trobridge Margaret? batteriu. Greis. ",
+"attesi": [
+[
+"2",
+"esatto",
+"Park",
+"certo"
+],
+[
+"4",
+"somiglianza",
+"Trobridge",
+"certo"
+],
+[
+"5",
+"esatto",
+"Àustin",
+"certo"
+],
+[
+"6",
+"somiglianza",
+"Greis",
+"certo"
+],
+[
+"8",
+"esatto",
+"Margaret",
+"certo"
+]
+]
+},
+{
+"testo": "affrontate Dennison creatori Margaret, colore, Reiburn pizzeria? Nora. Greis. ",
+"attesi": [
+[
+"5",
+"esatto",
+"Dennison",
+"certo"
+],
+[
+"6",
+"somiglianza",
+"Greis",
+"certo"
+],
+[
+"8",
+"esatto",
+"Margaret",
+"certo"
+],
+[
+"9",
+"somiglianza",
+"Reiburn",
+"certo"
+]
+]
+},
+{
+"testo": "molly, rinnovu. Nicol oc mitologia? bollira Trowbridge, arbitraria? Austin, ",
+"attesi": [
+[
+"4",
+"esatto",
+"Nicol",
+"certo"
+],
+[
+"5",
+"esatto",
+"Austin",
+"certo"
+]
+]
+},
+{
+"testo": "Stiuart Àustie? Ganon, Penn Rayburn. melanie? gestire automobilisti. origine. ",
+"attesi": [
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Stiuart",
+"certo"
+],
+[
+"5",
+"somiglianza",
+"Àustie",
+"certo"
+],
+[
+"6",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"7",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "queens ottobre, giochiamo, giudicate routine Stiuart? Denison, ghiandole. farfalle, ",
+"attesi": [
+[
+"3",
+"somiglianza",
+"Stiuart",
+"certo"
+],
+[
+"5",
+"suono",
+"Denison",
+"certo"
+]
+]
+},
+{
+"testo": "proseguendo clark Nicol? track Stuart Greis, debite Kate Uailer ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+],
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+],
+[
+"4",
+"esatto",
+"Nicol",
+"certo"
+],
+[
+"6",
+"somiglianza",
+"Greis",
+"certo"
+]
+]
+},
+{
+"testo": "Stuart oro Hayford Eidra diffusi? museo. senno tributo crosta? ",
+"attesi": [
+[
+"2",
+"esatto",
+"Eidra",
+"certo"
+],
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+]
+]
+},
+{
+"testo": "riconciliazione? lati Nicol? Trowbridge Bili? medicina svegliata Rosa avvenimento ",
+"attesi": [
+[
+"14",
+"somiglianza",
+"Bili",
+"certo"
+],
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+],
+[
+"4",
+"esatto",
+"Nicol? Trowbridge",
+"certo"
+]
+]
+},
+{
+"testo": "intraprese congiuntamente? fotografica Hal Rosa Stiuart, wilson, Rosa, Nora. ",
+"attesi": [
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Stiuart",
+"certo"
+]
+]
+},
+{
+"testo": "douglas, os, simpatie, goli opposta. sentivo, cazzata aggiornamenta. song ",
+"attesi": []
+},
+{
+"testo": "sollevata tore? ya. eccellente Rosa conegliano, nere. Billie, stavamo ",
+"attesi": [
+[
+"14",
+"esatto",
+"Billie",
+"certo"
+],
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+]
+]
+},
+{
+"testo": "Ganon, tributo Greis Margaret insistenza? legali. sf Nori utilizzato, ",
+"attesi": [
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+],
+[
+"6",
+"somiglianza",
+"Greis",
+"certo"
+],
+[
+"8",
+"esatto",
+"Margaret",
+"certo"
+]
+]
+},
+{
+"testo": "spese. interessare. Rayburn, Apia? fuggiti Nora, itinerantu veder Lydia ",
+"attesi": [
+[
+"14",
+"suono",
+"Apia",
+"certo"
+],
+[
+"9",
+"esatto",
+"Rayburn",
+"certo"
+]
+]
+},
+{
+"testo": "Apia. fabbri, Park. preferita torte mera. parata sarà rivoluzionario ",
+"attesi": [
+[
+"14",
+"suono",
+"Apia",
+"certo"
+],
+[
+"2",
+"esatto",
+"Park",
+"certo"
+]
+]
+},
+{
+"testo": "Margaret, Uailee? Nora, richiedone, Denison. Hal zanzara, idolo. Hal? ",
+"attesi": [
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"5",
+"suono",
+"Denison",
+"certo"
+],
+[
+"8",
+"esatto",
+"Margaret",
+"certo"
+]
+]
+},
+{
+"testo": "Wyler lager superficiu? Nora allargati Austin Appiah attratta presto ",
+"attesi": [
+[
+"0",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"1",
+"esatto",
+"Wyler",
+"forse"
+],
+[
+"14",
+"esatto",
+"Appiah",
+"certo"
+],
+[
+"5",
+"esatto",
+"Austin",
+"certo"
+]
+]
+},
+{
+"testo": "Hal rendermu. Trobridge. governato? getto? cattolica giubileo provvedimentu Hal ",
+"attesi": [
+[
+"1",
+"esatto",
+"Hal",
+"certo"
+],
+[
+"4",
+"somiglianza",
+"Trobridge",
+"certo"
+]
+]
+},
+{
+"testo": "Eidra campano Billie separato? rodriguez Penn, cape, Greis. Àustin ",
+"attesi": [
+[
+"14",
+"esatto",
+"Billie",
+"certo"
+],
+[
+"2",
+"esatto",
+"Eidra",
+"certo"
+],
+[
+"5",
+"esatto",
+"Àustin",
+"certo"
+],
+[
+"6",
+"somiglianza",
+"Greis",
+"certo"
+],
+[
+"7",
+"esatto",
+"Penn",
+"forse"
+]
+]
+},
+{
+"testo": "Nicoi battagliona, sarà? Trowbridge facessi vissuti, immortali won Katu ",
+"attesi": [
+[
+"4",
+"esatto",
+"Trowbridge",
+"certo"
+]
+]
+},
+{
+"testo": "organizzarsi. libica. occasionale, Nicol assiema. Billie? Hayfora Appiah intervengono ",
+"attesi": [
+[
+"14",
+"esatto",
+"Billie",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Hayfora",
+"certo"
+],
+[
+"4",
+"esatto",
+"Nicol",
+"certo"
+]
+]
+},
+{
+"testo": "Apia? Stuart, eliminata dicendomi. Roylin cagna preziose Stuart Libby ",
+"attesi": [
+[
+"14",
+"suono",
+"Apia",
+"certo"
+],
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+],
+[
+"8",
+"esatto",
+"Roylin",
+"certo"
+]
+]
+},
+{
+"testo": "mansioni Hayford. Penn, panee aventi Rosa indovina? costituiva, scientifiche ",
+"attesi": [
+[
+"21",
+"esatto",
+"Rosa",
+"certo"
+],
+[
+"3",
+"esatto",
+"Hayford",
+"certo"
+],
+[
+"6",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"7",
+"esatto",
+"Penn",
+"forse"
+]
+]
+},
+{
+"testo": "Howard sopravvissuta dittature. state consigliere. Reiburn, Park Heiford sarà, ",
+"attesi": [
+[
+"2",
+"esatto",
+"Park",
+"certo"
+],
+[
+"3",
+"somiglianza",
+"Heiford",
+"certo"
+],
+[
+"9",
+"somiglianza",
+"Reiburn",
+"certo"
+]
+]
+},
+{
+"testo": "Appiah giustificazione adatti, mal Appiah. Ganon, puntano Appiah. deve? ",
+"attesi": [
+[
+"14",
+"esatto",
+"Appiah",
+"certo"
+],
+[
+"24",
+"esatto",
+"Ganon",
+"certo"
+]
+]
+},
+{
+"testo": "Todd. permettere Àustin. Àustin? Penn Eidra cassonetti presume Kate ",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate",
+"certo"
+],
+[
+"2",
+"esatto",
+"Eidra",
+"certo"
+],
+[
+"5",
+"esatto",
+"Àustin",
+"certo"
+],
+[
+"6",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+]
+]
+},
+{
+"testo": "parlino. cranio licenza disordini. squallido? creta, piselli, individua, supplemento? ",
+"attesi": []
+},
+{
+"testo": "Stuart log Nicol, Libby, conclave. Sara favorevole? Appiah. Penn. ",
+"attesi": [
+[
+"14",
+"esatto",
+"Appiah",
+"certo"
+],
+[
+"3",
+"esatto",
+"Stuart",
+"certo"
+],
+[
+"4",
+"esatto",
+"Nicol",
+"certo"
+],
+[
+"6",
+"esatto",
+"Penn",
+"forse"
+],
+[
+"7",
+"esatto",
+"Penn",
+"forse"
+]
+]
+},
+{
+"testo": "grattacieli, Nora pacifici Stiuart? Libby desiderava, accusa, Todd trasporto, ",
+"attesi": [
+[
+"3",
+"somiglianza",
+"Stiuart",
+"certo"
+],
+[
+"7",
+"esatto",
+"Todd",
+"certo"
+]
+]
+},
+{
+"testo": "Kate Wyler è qui",
+"attesi": [
+[
+"0",
+"esatto",
+"Kate Wyler",
+"certo"
+]
+]
+},
+{
+"testo": "chiama gano e demisona",
+"attesi": [
+[
+"24",
+"somiglianza",
+"gano",
+"forse"
+],
+[
+"5",
+"somiglianza",
+"demisona",
+"forse"
+]
+]
+},
+{
+"testo": "Demisona arriva",
+"attesi": [
+[
+"5",
+"somiglianza",
+"Demisona",
+"certo"
+]
+]
+},
+{
+"testo": "Walter White e White",
+"attesi": [
+[
+"15",
+"esatto",
+"Walter White",
+"certo"
+],
+[
+"16",
+"esatto",
+"White",
+"forse"
+]
+]
+}
+],
+"wikitesto": "{{Film\n|anno uscita = [[1972]]\n|attori =\n*[[Mario Uno]]: [[Vito Corleone]]<ref>x: y</ref>\n* [[Luca Due (attore)|Luca Due]]: Michael {{Sic}} Corleone (ep. 1)\n*Senza Link: il poliziotto\n|x=*[[X]]: Y\n}}",
+"cast": [
+[
+"Mario Uno",
+"Mario Uno",
+"Vito Corleone"
+],
+[
+"Luca Due",
+"Luca Due (attore)",
+"Michael Corleone"
+],
+[
+"Senza Link",
+"",
+"il poliziotto"
+]
+]
+}
