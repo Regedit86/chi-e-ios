@@ -71,9 +71,9 @@ enum Catalogo {
         let _embedded: Ospiti?
     }
 
-    private static func personaggio(_ p: Parte) -> Personaggio {
+    private static func personaggio(_ p: Parte, principale: Bool) -> Personaggio {
         Personaggio(personaggio: p.seStesso == true ? p.person.name : p.character.name, attore: p.person.name,
-                    foto: p.character.image?.medium ?? "", fotoAttore: p.person.image?.medium ?? "")
+                    foto: p.character.image?.medium ?? "", fotoAttore: p.person.image?.medium ?? "", principale: principale)
     }
 
     private static func serie(_ q: String) async throws -> [Risultato] {
@@ -87,7 +87,7 @@ enum Catalogo {
     private static func creaSerie(_ id: Int, avviso: @MainActor (String) -> Void) async throws -> Titolo {
         let base = "https://api.tvmaze.com/shows/\(id)"
         let s = try await leggi(Serie.self, base)
-        var parti = try await leggi([Parte].self, base + "/cast")
+        let fissi = try await leggi([Parte].self, base + "/cast")
         await avviso("Cerco i personaggi ricorrenti")
         var conta: [String: (parte: Parte, volte: Int, ordine: Int)] = [:]
         do {
@@ -106,9 +106,10 @@ enum Catalogo {
         } catch {
             print("Personaggi ricorrenti incompleti:", error)
         }
-        parti += conta.values.filter { $0.volte >= minimoPuntate }
+        let ricorrenti = conta.values.filter { $0.volte >= minimoPuntate }
             .sorted { $0.volte != $1.volte ? $0.volte > $1.volte : $0.ordine < $1.ordine }.map { $0.parte }
-        return try finisci(s.name, s.anno, "TVmaze", s.url ?? "https://www.tvmaze.com/shows/\(id)", s.image?.medium ?? "", parti.map(personaggio))
+        return try finisci(s.name, s.anno, "TVmaze", s.url ?? "https://www.tvmaze.com/shows/\(id)", s.image?.medium ?? "",
+                          fissi.map { personaggio($0, principale: true) } + ricorrenti.map { personaggio($0, principale: false) })
     }
 
     // MARK: Wikipedia

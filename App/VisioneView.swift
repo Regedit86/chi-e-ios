@@ -6,36 +6,20 @@ struct VisioneView: View {
     @EnvironmentObject private var archivio: Archivio
     @StateObject private var visione: Visione
     @StateObject private var ascolto = Ascolto()
-    @AppStorage("motore") private var motore = Motore.dettatura
-    @AppStorage("durata") private var durata = 30.0
+    @EnvironmentObject private var impostazioni: Impostazioni
     @State private var aperto: Personaggio?
-    @State private var impostazioni = false
+    @State private var apriImpostazioni = false
+    private var scelte: Preferenze { impostazioni.valori }
 
     init(titolo: Titolo) { _visione = StateObject(wrappedValue: Visione(titolo: titolo)) }
 
     var body: some View {
         GeometryReader { spazio in
             let largo = spazio.size.width > spazio.size.height
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    TimelineView(.periodic(from: .now, by: 0.5)) { tempo in
-                        scena(tempo.date, largo: largo, spazio: spazio.size)
-                    }
-                    .frame(minHeight: largo ? max(200, spazio.size.height - 70) : 300, alignment: largo ? .leading : .topLeading)
-                    Divider()
-                    Text(visione.frase)
-                        .font(.title3)
-                        .multilineTextAlignment(.center)
-                        .lineLimit(largo ? 1 : 3, reservesSpace: true)
-                        .truncationMode(.head)
-                        .frame(maxWidth: .infinity)
-                    griglia
-                }
-                .padding(.horizontal, 16)
-                .padding(.bottom, 24)
-            }
+            contenuto(largo: largo, spazio: spazio.size)
         }
-        .background(Colori.sfondo)
+        .dynamicTypeSize(scelte.testoGrande ? DynamicTypeSize.accessibility1... : DynamicTypeSize.xSmall...)
+        .background(scelte.sala ? Color.black : Colori.sfondo)
         .foregroundStyle(Colori.testo)
         .navigationTitle(visione.titolo.titolo)
         .navigationBarTitleDisplayMode(.inline)
@@ -45,65 +29,113 @@ struct VisioneView: View {
                 ToolbarItem(placement: .topBarTrailing) { Button("Ferma") { ascolto.ferma() } }
             }
             ToolbarItem(placement: .topBarTrailing) {
-                Button("Impostazioni", systemImage: "gearshape") { impostazioni = true }
+                Button("Impostazioni", systemImage: "gearshape") { apriImpostazioni = true }
             }
         }
         .sheet(item: $aperto) { p in
-            SchedaView(personaggio: p) { visione.aggiorna(p, nomi: $0, archivio: archivio) }
+            SchedaView(personaggio: p) { visione.aggiorna(p, nomi: $0, ignorato: $1, archivio: archivio) }
         }
-        .sheet(isPresented: $impostazioni) {
-            ImpostazioniView(motore: $motore, durata: $durata, attivo: ascolto.fase != .fermo) { trascrizione }
+        .sheet(isPresented: $apriImpostazioni) {
+            ImpostazioniView(attivo: ascolto.fase != .fermo) { trascrizione }
+        }
+        .sensoryFeedback(trigger: visione.scheda?.trovato.id) { _, nuovo in
+            scelte.vibrazione && nuovo != nil ? SensoryFeedback.impact(weight: .light) : nil
+        }
+        .onChange(of: impostazioni.valori, initial: true) { _, nuove in visione.preferenze = nuove }
+        .onChange(of: ascolto.fase) { _, fase in if fase == .attivo { visione.nuovaFrase() } }
+        .task {
+            while !Task.isCancelled {
+                visione.batti()
+                try? await Task.sleep(for: .milliseconds(250))
+            }
         }
         .onAppear { ascolto.ricevi = { [weak visione = self.visione] testo, definitivo in visione?.ricevi(testo, definitivo: definitivo) } }
         .onDisappear { ascolto.ferma() }
     }
 
+    private func contenuto(largo: Bool, spazio: CGSize) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                TimelineView(.periodic(from: .now, by: 0.5)) { tempo in
+                    scena(tempo.date, largo: largo, spazio: spazio)
+                }
+                .frame(minHeight: largo ? max(200, spazio.height - 70) : 300, alignment: largo ? .leading : .topLeading)
+                if scelte.frase {
+                    Divider()
+                    Text(visione.frase)
+                        .font(.title3)
+                        .multilineTextAlignment(.center)
+                        .lineLimit(largo ? 1 : 3, reservesSpace: true)
+                        .truncationMode(.head)
+                        .frame(maxWidth: .infinity)
+                }
+                if scelte.cast { griglia }
+            }
+            .padding(.horizontal, 16)
+            .padding(.bottom, 24)
+        }
+        .opacity(scelte.sala ? 0.65 : 1)
+    }
+
     private var trascrizione: String {
-        "\(visione.titolo.titolo), app nativa, motore \(motore.nome)\n" + visione.diario.joined(separator: "\n")
+        "\(visione.titolo.titolo), app nativa, motore \(scelte.motore.nome), precisione \(scelte.precisione.rawValue)\n" + visione.diario.joined(separator: "\n")
     }
 
     // MARK: scena
 
     @ViewBuilder
     private func scena(_ ora: Date, largo: Bool, spazio: CGSize) -> some View {
-        let vivi = visione.nominati.filter { ora.timeIntervalSince($0.quando) < durata }
-        let capo = vivi.first { !$0.trovato.ambigua } ?? vivi.first
-        let altri = Array((vivi.filter { $0.id != capo?.id } + visione.nominati.filter { ora.timeIntervalSince($0.quando) >= durata }).prefix(largo ? 3 : 4))
+        let altri = Array(visione.recenti.filter { $0.id != visione.scheda?.trovato.id }.prefix(scelte.recenti))
+        let colonne = Array(repeating: GridItem(.flexible(), spacing: 12, alignment: .leading), count: scelte.recenti > 3 ? 2 : 1)
         let disposizione = largo ? AnyLayout(HStackLayout(alignment: .center, spacing: 24)) : AnyLayout(VStackLayout(alignment: .leading, spacing: 20))
         VStack(alignment: .leading, spacing: 16) {
             if ascolto.fase != .attivo { avvio }
             disposizione {
-                if let capo, let p = visione.personaggio(capo.id) {
-                    principale(capo, p, ora, altezza: largo ? max(150, min(spazio.height - 90, 300)) : spazio.width * 0.58)
+                if let scheda = visione.scheda, let p = visione.personaggio(scheda.trovato.id) {
+                    principale(scheda, p, ora, largo: largo, altezza: largo ? max(150, min(spazio.height - 90, 300)) : spazio.width * 0.58)
                 } else if ascolto.fase == .attivo {
-                    Text(visione.nominati.isEmpty ? "Quando qualcuno viene nominato, il suo volto compare qui." : "Nessun nome negli ultimi secondi.")
+                    Text(visione.recenti.isEmpty ? "Quando qualcuno viene nominato, il suo volto compare qui." : "Nessun nome negli ultimi secondi.")
                         .font(.title2)
                         .foregroundStyle(Colori.tenue)
                 }
                 if largo { Spacer(minLength: 0) }
-                VStack(alignment: .leading, spacing: 10) {
-                    ForEach(altri) { n in
-                        if let p = visione.personaggio(n.id) { piccolo(n, p, spento: ora.timeIntervalSince(n.quando) >= durata) }
+                if !altri.isEmpty {
+                    LazyVGrid(columns: colonne, alignment: .leading, spacing: 10) {
+                        ForEach(altri) { n in
+                            if let p = visione.personaggio(n.id) { piccolo(n, p, spento: ora.timeIntervalSince(n.quando) >= scelte.durata) }
+                        }
                     }
+                    .frame(maxWidth: largo ? (colonne.count == 1 ? 210 : 300) : .infinity, alignment: .leading)
                 }
-                .frame(maxWidth: largo ? 210 : .infinity, alignment: .leading)
             }
         }
     }
 
-    private func principale(_ n: Nominato, _ p: Personaggio, _ ora: Date, altezza: CGFloat) -> some View {
-        HStack(alignment: .center, spacing: 18) {
-            Ritratto(foto: p.volto, nome: p.personaggio)
-                .frame(width: altezza * 5 / 7, height: altezza)
-                .clipShape(RoundedRectangle(cornerRadius: 14))
+    private func principale(_ s: Regia.Scheda, _ p: Personaggio, _ ora: Date, largo: Bool, altezza: CGFloat) -> some View {
+        let due = scelte.foto == .entrambe && !p.foto.isEmpty && !p.fotoAttore.isEmpty
+        let altezza = due && largo ? altezza * 0.7 : altezza
+        // In verticale due foto non lasciano spazio al nome di fianco: va sotto
+        let disposizione = due && !largo ? AnyLayout(VStackLayout(alignment: .leading, spacing: 14)) : AnyLayout(HStackLayout(alignment: .center, spacing: 18))
+        return disposizione {
+            HStack(spacing: 12) {
+                foto(due ? p.foto : volto(p), p.personaggio, altezza)
+                if due { foto(p.fotoAttore, p.attore, altezza) }
+            }
             VStack(alignment: .leading, spacing: 10) {
-                Text(p.personaggio).font(.system(size: 40, weight: .semibold)).minimumScaleFactor(0.45).lineLimit(3)
+                Text(p.personaggio)
+                    .font(.system(size: scelte.testoGrande ? 56 : 40, weight: .semibold))
+                    .minimumScaleFactor(0.45)
+                    .lineLimit(3)
                 HStack(spacing: 10) {
-                    if !p.foto.isEmpty { Ritratto(foto: p.fotoAttore, nome: p.attore).frame(width: 40, height: 40).clipShape(Circle()) }
+                    if scelte.foto == .personaggio && !p.foto.isEmpty {
+                        Ritratto(foto: p.fotoAttore, nome: p.attore).frame(width: 40, height: 40).clipShape(Circle())
+                    }
                     Text(p.attore).lineLimit(2)
                 }
-                Text("\(n.trovato.ambigua ? "Forse: sentito" : "Sentito") «\(n.trovato.sentito)»").font(.subheadline).foregroundStyle(Colori.tenue)
-                ProgressView(value: max(0, min(1, 1 - ora.timeIntervalSince(n.quando) / durata))).accessibilityHidden(true)
+                Text("\(s.trovato.ambigua ? "Forse: sentito" : "Sentito") «\(s.trovato.sentito)»").font(.subheadline).foregroundStyle(Colori.tenue)
+                if !scelte.fissa {
+                    ProgressView(value: max(0, min(1, 1 - ora.timeIntervalSince(s.inizio) / scelte.durata))).accessibilityHidden(true)
+                }
             }
         }
         .contentShape(Rectangle())
@@ -111,10 +143,21 @@ struct VisioneView: View {
         .accessibilityAddTraits(.isButton)
     }
 
-    private func piccolo(_ n: Nominato, _ p: Personaggio, spento: Bool) -> some View {
+    private func foto(_ indirizzo: String, _ nome: String, _ altezza: CGFloat) -> some View {
+        Ritratto(foto: indirizzo, nome: nome)
+            .frame(width: altezza * 5 / 7, height: altezza)
+            .clipShape(RoundedRectangle(cornerRadius: 14))
+    }
+
+    /// La foto da mostrare secondo le impostazioni, o l'altra se manca.
+    private func volto(_ p: Personaggio) -> String {
+        scelte.foto == .attore && !p.fotoAttore.isEmpty ? p.fotoAttore : p.volto
+    }
+
+    private func piccolo(_ n: Regia.Recente, _ p: Personaggio, spento: Bool) -> some View {
         Button { aperto = p } label: {
             HStack(spacing: 12) {
-                Ritratto(foto: p.volto, nome: p.personaggio).frame(width: 46, height: 62).clipShape(RoundedRectangle(cornerRadius: 7))
+                Ritratto(foto: volto(p), nome: p.personaggio).frame(width: 46, height: 62).clipShape(RoundedRectangle(cornerRadius: 7))
                     .grayscale(spento ? 1 : 0)
                 VStack(alignment: .leading) {
                     Text(p.personaggio).fontWeight(.semibold).lineLimit(2)
@@ -134,7 +177,7 @@ struct VisioneView: View {
                 Button("Annulla") { ascolto.ferma() }
             } else {
                 Text("Appoggia il telefono vicino alla TV.").font(.title3).foregroundStyle(Colori.tenue)
-                Button("Ascolta") { ascolto.avvia(nomi: visione.suggeriti, motore: motore) }.buttonStyle(Pieno())
+                Button("Ascolta") { ascolto.avvia(nomi: visione.suggeriti, motore: scelte.motore) }.buttonStyle(Pieno())
             }
             if let e = ascolto.errore { Text(e).foregroundStyle(Colori.errore) }
         }
@@ -150,10 +193,11 @@ struct VisioneView: View {
                 ForEach(visione.titolo.personaggi) { p in
                     Button { aperto = p } label: {
                         VStack(alignment: .leading, spacing: 3) {
-                            Ritratto(foto: p.volto, nome: p.personaggio).aspectRatio(5 / 7, contentMode: .fit).clipShape(RoundedRectangle(cornerRadius: 8))
+                            Ritratto(foto: volto(p), nome: p.personaggio).aspectRatio(5 / 7, contentMode: .fit).clipShape(RoundedRectangle(cornerRadius: 8))
                             Text(p.personaggio).font(.subheadline.weight(.semibold))
-                            Text(p.attore).font(.footnote).foregroundStyle(Colori.tenue)
+                            Text(p.ignorato == true ? "Ignorato" : p.attore).font(.footnote).foregroundStyle(Colori.tenue)
                         }
+                        .opacity(p.ignorato == true ? 0.5 : 1)
                         .multilineTextAlignment(.leading)
                     }
                     .buttonStyle(.plain)
@@ -187,9 +231,10 @@ private struct Livello: View {
 
 private struct SchedaView: View {
     let personaggio: Personaggio
-    let salva: ([String]) -> Void
+    let salva: ([String], Bool) -> Void
     @Environment(\.dismiss) private var chiudi
     @State private var nomi = ""
+    @State private var ignorato = false
 
     var body: some View {
         NavigationStack {
@@ -208,6 +253,11 @@ private struct SchedaView: View {
                 } footer: {
                     Text("Togli un nome se compare per sbaglio. Aggiungine uno se viene sempre scritto in un altro modo.")
                 }
+                Section {
+                    Toggle("Ignora questo personaggio", isOn: $ignorato)
+                } footer: {
+                    Text("Non comparirà più in questo titolo, finché non lo riattivi da qui.")
+                }
             }
             .navigationTitle(personaggio.personaggio)
             .navigationBarTitleDisplayMode(.inline)
@@ -215,57 +265,22 @@ private struct SchedaView: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Chiudi") { chiudi() } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Salva") {
-                        salva(nomi.split(separator: ",").map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty })
+                        salva(nomi.split(separator: ",").map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }, ignorato)
                         chiudi()
                     }
                 }
             }
         }
-        .onAppear { nomi = personaggio.nomi.joined(separator: ", ") }
+        .onAppear {
+            nomi = personaggio.nomi.joined(separator: ", ")
+            ignorato = personaggio.ignorato == true
+        }
     }
 
     private func riquadro(_ foto: String, _ testo: String) -> some View {
         VStack(alignment: .leading) {
             Ritratto(foto: foto, nome: personaggio.personaggio).frame(width: 130, height: 182).clipShape(RoundedRectangle(cornerRadius: 10))
             Text(testo).font(.footnote).foregroundStyle(Colori.tenue)
-        }
-    }
-}
-
-private struct ImpostazioniView: View {
-    @Binding var motore: Motore
-    @Binding var durata: Double
-    let attivo: Bool
-    let trascrizione: () -> String
-    @Environment(\.dismiss) private var chiudi
-    @State private var copiata = false
-
-    var body: some View {
-        NavigationStack {
-            Form {
-                Section {
-                    Picker("Riconoscimento", selection: $motore) {
-                        ForEach(Motore.allCases) { Text($0.nome).tag($0) }
-                    }
-                    .disabled(attivo)
-                } footer: {
-                    Text(attivo ? "Ferma l'ascolto per cambiare motore." : motore.nota)
-                }
-                Section {
-                    Stepper("Scheda visibile per \(Int(durata)) secondi", value: $durata, in: 10...120, step: 10)
-                }
-                Section {
-                    Button(copiata ? "Copiata" : "Copia trascrizione") {
-                        UIPasteboard.general.string = trascrizione()
-                        copiata = true
-                    }
-                } footer: {
-                    Text("Le frasi restano solo sul telefono e si cancellano quando esci dal titolo.")
-                }
-            }
-            .navigationTitle("Impostazioni")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Fine") { chiudi() } } }
         }
     }
 }

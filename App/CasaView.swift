@@ -10,6 +10,7 @@ struct CasaView: View {
     @State private var lavoro: Task<Void, Never>?
     @State private var creazione = false
     @State private var percorso: [Titolo] = []
+    @State private var impostazioni = false
 
     var body: some View {
         NavigationStack(path: $percorso) {
@@ -57,6 +58,12 @@ struct CasaView: View {
             .scrollDismissesKeyboard(.immediately)
             .background(Colori.sfondo)
             .foregroundStyle(Colori.testo)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Impostazioni", systemImage: "gearshape") { impostazioni = true }
+                }
+            }
+            .sheet(isPresented: $impostazioni) { ImpostazioniView() }
             .navigationDestination(for: Titolo.self) { VisioneView(titolo: $0) }
             .onAppear { archivio.ricarica() }
         }

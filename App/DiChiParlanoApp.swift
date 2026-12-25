@@ -1,15 +1,40 @@
+import Nucleo
 import SwiftUI
 
 @main
 struct DiChiParlanoApp: App {
     @StateObject private var archivio = Archivio()
+    @StateObject private var impostazioni = Impostazioni()
 
     var body: some Scene {
         WindowGroup {
             CasaView()
                 .environmentObject(archivio)
+                .environmentObject(impostazioni)
                 .preferredColorScheme(.dark)
                 .tint(Colori.giallo)
+        }
+    }
+}
+
+/// Le preferenze salvate sul telefono, uguali per tutti i titoli.
+@MainActor
+final class Impostazioni: ObservableObject {
+    @Published var valori: Preferenze {
+        didSet { UserDefaults.standard.set(try? JSONEncoder().encode(valori), forKey: Self.chiave) }
+    }
+    private static let chiave = "preferenze"
+
+    init() {
+        let salvate = UserDefaults.standard
+        if let dati = salvate.data(forKey: Self.chiave) {
+            valori = Preferenze.leggi(dati)
+        } else {
+            // Le due impostazioni della versione 0.1
+            var prime = Preferenze()
+            if let durata = salvate.object(forKey: "durata") as? Double { prime.durata = durata }
+            if let motore = salvate.string(forKey: "motore").flatMap({ Motore(rawValue: $0) }) { prime.motore = motore }
+            valori = prime
         }
     }
 }

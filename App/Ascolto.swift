@@ -1,11 +1,9 @@
 import AVFoundation
+import Nucleo
 @preconcurrency import Speech
 import UIKit
 
-enum Motore: String, CaseIterable, Identifiable {
-    case dettatura, conversazione
-    var id: String { rawValue }
-
+extension Motore {
     var nome: String {
         switch self {
         case .dettatura: return "Nomi suggeriti"
@@ -192,6 +190,8 @@ final class Ascolto: ObservableObject {
 
         let sessione = AVAudioSession.sharedInstance()
         try sessione.setCategory(.record, mode: .default)
+        // Senza questo iOS blocca la vibrazione mentre il microfono è acceso
+        try? sessione.setAllowHapticsAndSystemSoundsDuringRecording(true)
         try sessione.setActive(true)
 
         guard let formato = await SpeechAnalyzer.bestAvailableAudioFormat(compatibleWith: [modulo]) else { throw ErroreAscolto.formato }
