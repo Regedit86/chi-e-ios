@@ -8,9 +8,12 @@ public struct Personaggio: Codable, Identifiable, Hashable, Sendable {
     public var fotoAttore: String
     public var varianti: [String]
     public var variantiAmbigue: [String]
+    /// Vuoto nei titoli creati prima della versione 0.2 e nei film: valgono i primi dell'elenco.
+    public var principale: Bool?
+    public var ignorato: Bool?
 
     public init(id: String = "", personaggio: String, attore: String = "", foto: String = "", fotoAttore: String = "",
-                varianti: [String] = [], variantiAmbigue: [String] = []) {
+                varianti: [String] = [], variantiAmbigue: [String] = [], principale: Bool? = nil) {
         self.id = id
         self.personaggio = personaggio
         self.attore = attore
@@ -18,6 +21,7 @@ public struct Personaggio: Codable, Identifiable, Hashable, Sendable {
         self.fotoAttore = fotoAttore
         self.varianti = varianti
         self.variantiAmbigue = variantiAmbigue
+        self.principale = principale
     }
 
     /// La foto migliore: il personaggio in scena, altrimenti l'attore.
@@ -34,6 +38,12 @@ public struct Titolo: Codable, Identifiable, Hashable, Sendable {
     public var locandina: String
     public var personaggi: [Personaggio]
     public var id: String { slug }
+
+    /// Il cast fisso della serie. Se la fonte non lo dice, i primi 12 dell'elenco.
+    public var principali: Set<String> {
+        let segnati = personaggi.filter { $0.principale == true }
+        return Set((segnati.isEmpty ? Array(personaggi.prefix(12)) : segnati).map { $0.id })
+    }
 
     public init(titolo: String, anno: String, fonte: String, pagina: String, locandina: String, personaggi: [Personaggio]) {
         self.slug = Testo.slug(titolo + " " + anno)

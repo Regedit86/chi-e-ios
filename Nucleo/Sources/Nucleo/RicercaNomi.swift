@@ -21,11 +21,14 @@ public struct Trovato: Hashable, Sendable {
     public let inizio: Int
     public let fine: Int
     let parole: Int
+    /// Quante volte il personaggio è nominato nel testo.
+    public internal(set) var citazioni = 1
 }
 
 /// Cerca i personaggi nominati in una frase. Stessa logica di prova_nomi.py e nomi.js.
 public final class RicercaNomi {
     static let soglia = 0.80
+    static let sogliaPermissiva = 0.70
 
     private struct Voce {
         let id: String
@@ -119,8 +122,12 @@ public final class RicercaNomi {
         return totale == 0 ? 0 : 2 * Double(comune(a[...], b[...])) / Double(totale)
     }
 
-    /// - Parameter provvisorio: sul testo non ancora definitivo valgono solo i nomi esatti e certi.
-    public func cerca(_ testo: String, provvisorio: Bool = false) -> [Trovato] {
+    /// - Parameters:
+    ///   - provvisorio: sul testo non ancora definitivo valgono solo i nomi esatti e certi.
+    ///   - precisione: `severa` esclude i nomi solo somiglianti, `permissiva` ne accetta di più. `normale` è la regola comune alle tre versioni.
+    public func cerca(_ testo: String, provvisorio: Bool = false, precisione: Preferenze.Precisione = .normale) -> [Trovato] {
+        let soglia = precisione == .permissiva ? RicercaNomi.sogliaPermissiva : RicercaNomi.soglia
+        let minimo = precisione == .permissiva ? 3 : 4
         let caratteri = Array(testo)
         let s = RicercaNomi.segni(caratteri)
         let parole = s.map { $0.normale }
@@ -146,6 +153,7 @@ public final class RicercaNomi {
         }
 
         var trovati: [String: Trovato] = [:]
+        var dove: [String: Set<Int>] = [:]
         for v in voci where v.parole.count <= parole.count {
             let n = v.parole.count
             for i in 0...(parole.count - n) {
@@ -160,10 +168,10 @@ public final class RicercaNomi {
                     continue
                 } else {
                     let u = pezzo.joined(), chiave = RicercaNomi.suono(u)
-                    if v.chiavi.contains(chiave) {
+                    if v.chiavi.contains(chiave), precisione != .severa || maiuscola(i) {
                         regola = .suono
-                    } else if v.unita.count > 4, u.first == v.unita.first,
-                              v.chiavi.contains(where: { RicercaNomi.somiglianza(chiave, $0) >= RicercaNomi.soglia }) {
+                    } else if precisione != .severa, v.unita.count > minimo, u.first == v.unita.first,
+                              v.chiavi.contains(where: { RicercaNomi.somiglianza(chiave, $0) >= soglia }) {
                         regola = .somiglianza
                         ambigua = !maiuscola(i)
                     } else {
@@ -171,6 +179,7 @@ public final class RicercaNomi {
                     }
                 }
                 if provvisorio && (ambigua || regola != .esatto) { continue }
+                dove[v.id, default: []].formUnion(i..<(i + n))
                 let nuovo = Trovato(id: v.id, regola: regola, ambigua: ambigua,
                                     sentito: String(caratteri[s[i].inizio..<s[i + n - 1].fine]),
                                     inizio: s[i].inizio, fine: s[i + n - 1].fine, parole: n)
@@ -178,6 +187,8 @@ public final class RicercaNomi {
                 trovati[v.id] = nuovo
             }
         }
+        // "Kate Wyler" è una citazione sola anche se valgono pure "Kate" e "Wyler"
+        for (id, posti) in dove { trovati[id]?.citazioni = posti.filter { !posti.contains($0 - 1) }.count }
         return trovati.values.sorted { ($0.inizio, $0.id) < ($1.inizio, $1.id) }
     }
 
