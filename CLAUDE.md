@@ -18,6 +18,8 @@ Rispondi in italiano. Commenti e testi dell'app in italiano.
 | `Nucleo/` | Swift puro: ricerca dei nomi, varianti, cast da Wikipedia. Test su Linux |
 | `App/Ascolto.swift` | Microfono e trascrizione Apple |
 | `App/Catalogo.swift` | TVmaze per le serie, Wikipedia per i film |
+| `Nucleo/.../Regia.swift` | Quale scheda sta in primo piano, quando cambia, quanto resta |
+| `Nucleo/.../Preferenze.swift` | Tutte le impostazioni. Una voce nuova prende il valore iniziale nelle installazioni esistenti |
 | `App/Visione.swift` | Dal testo riconosciuto alle schede |
 | `App/*View.swift` | Schermate |
 
@@ -27,13 +29,14 @@ Rispondi in italiano. Commenti e testi dell'app in italiano.
 - **Non usare TMDB**: i suoi termini escludono l'uso in applicazioni AI.
 - Motore predefinito `DictationTranscriber` con `farField`: accetta i nomi suggeriti (`contextualStrings`, massimo 100). `SpeechTranscriber` li ignora senza dare errori.
 - Sul testo provvisorio valgono solo i nomi esatti e certi.
+- Una citazione conta una volta sola: il motore rimanda la frase in corso più volte con gli stessi nomi dentro. Il conteggio è in `Regia`, con i test.
 - Mai salvare l'audio. La trascrizione resta in memoria.
 - Bundle ID fisso: `it.brentegani.dichiparlano`.
 - `SWIFT_VERSION` 5.0 per scelta. L'SDK è iOS 26: `AnalyzerInputConverter` e `CaptureInputSequenceProvider` sono di iOS 27, non usarli.
 
 ## Ricerca dei nomi
 
-La stessa logica esiste in tre versioni: `prova_nomi.py`, `web/nomi.js`, `Nucleo/`. `casi.json` contiene i risultati attesi generati da Python. Se cambi una regola, cambiala ovunque e rigenera i casi.
+La stessa logica esiste in tre versioni: `prova_nomi.py`, `web/nomi.js`, `Nucleo/`. `casi.json` contiene i risultati attesi generati da Python. Se cambi una regola, cambiala ovunque e rigenera i casi. Le precisioni `severa` e `permissiva` esistono solo in Swift: `normale` è la regola comune.
 
 ## Possibili passi successivi
 

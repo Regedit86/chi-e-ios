@@ -17,8 +17,8 @@ targets:
       path: App/Info.plist
       properties:
         CFBundleDisplayName: ChiÈ
-        CFBundleShortVersionString: "0.1"
-        CFBundleVersion: "1"
+        CFBundleShortVersionString: "0.2"
+        CFBundleVersion: "2"
         UILaunchScreen: {}
         NSMicrophoneUsageDescription: Ascolta i dialoghi per riconoscere i nomi dei personaggi. L'audio resta sul telefono.
         NSSpeechRecognitionUsageDescription: Trascrive i dialoghi sul telefono per trovare i nomi dei personaggi.
