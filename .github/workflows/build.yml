@@ -23,8 +23,11 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: xcodebuild -version
-      - run: brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
-      - run: xcodegen generate
+      - name: Genera il progetto Xcode
+        run: |
+          curl -fsSL -o xcodegen.zip https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip
+          unzip -q xcodegen.zip -d "$RUNNER_TEMP"
+          "$RUNNER_TEMP/xcodegen/bin/xcodegen" generate
       - name: Compila senza firma
         run: |
           set -o pipefail
