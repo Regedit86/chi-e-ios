@@ -20,6 +20,10 @@ Rispondi in italiano. Commenti e testi dell'app in italiano.
 | `App/Catalogo.swift` | TVmaze per le serie, Wikipedia per i film |
 | `Nucleo/.../Regia.swift` | Quale scheda sta in primo piano, quando cambia, quanto resta |
 | `Nucleo/.../Preferenze.swift` | Tutte le impostazioni. Una voce nuova prende il valore iniziale nelle installazioni esistenti |
+| `Nucleo/.../Sottotitoli.swift` | Lettura dei .srt e nomi citati, con il secondo esatto |
+| `Nucleo/.../Sincronia.swift` | A che punto della puntata siamo. `Guida` fa scorrere i nomi |
+| `App/OpenSubtitles.swift` | Ricerca e download, con chiave personale e account facoltativo |
+| `App/SottotitoliView.swift` | Stagione, puntata, download, traduzione sul telefono |
 | `App/Visione.swift` | Dal testo riconosciuto alle schede |
 | `App/*View.swift` | Schermate |
 
@@ -30,6 +34,10 @@ Rispondi in italiano. Commenti e testi dell'app in italiano.
 - Motore predefinito `DictationTranscriber` con `farField`: accetta i nomi suggeriti (`contextualStrings`, massimo 100). `SpeechTranscriber` li ignora senza dare errori.
 - Sul testo provvisorio valgono solo i nomi esatti e certi.
 - Una citazione conta una volta sola: il motore rimanda la frase in corso più volte con gli stessi nomi dentro. Il conteggio è in `Regia`, con i test.
+- **Chiave, utente e password di OpenSubtitles solo nel portachiavi.** Il repository è pubblico: niente credenziali, sottotitoli o trascrizioni vere, nemmeno nei test.
+- Ordine dei sottotitoli: italiano, poi inglese per non udenti tradotto con il framework Translation. Le traduzioni automatiche del sito vengono per ultime.
+- Agganciati ai sottotitoli, i nomi sentiti che lì non ci sono valgono solo come "forse".
+- Il video fermo si riconosce dal silenzio dove i sottotitoli prevedono dialoghi: l'ascolto resta sempre acceso.
 - Mai salvare l'audio. La trascrizione resta in memoria.
 - Bundle ID fisso: `it.brentegani.dichiparlano`.
 - `SWIFT_VERSION` 5.0 per scelta. L'SDK è iOS 26: `AnalyzerInputConverter` e `CaptureInputSequenceProvider` sono di iOS 27, non usarli.
