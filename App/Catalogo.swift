@@ -30,7 +30,7 @@ enum Catalogo {
         c.percentEncodedQuery = c.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B")
         guard let url = c.url else { throw ErroreCatalogo(testo: "Indirizzo non valido.") }
         var richiesta = URLRequest(url: url, timeoutInterval: 20)
-        richiesta.setValue("DiChiParlano/0.1 (app iOS per uso personale)", forHTTPHeaderField: "User-Agent")
+        richiesta.setValue("DiChiParlano/0.3 (app iOS per uso personale)", forHTTPHeaderField: "User-Agent")
         for tentativo in 1...4 {
             let (dati, risposta) = try await URLSession.shared.data(for: richiesta)
             let codice = (risposta as? HTTPURLResponse)?.statusCode ?? 0
@@ -58,7 +58,7 @@ enum Catalogo {
         var anno: String { String((premiered ?? "").prefix(4)) }
     }
     private struct Trovata: Decodable { let show: Serie }
-    private struct Voce: Decodable { let id: Int; let name: String; let image: Immagine? }
+    private struct Voce: Decodable { let id: Int; let name: String; let image: Immagine?; let gender: String? }
     private struct Parte: Decodable {
         let person: Voce
         let character: Voce
@@ -73,7 +73,7 @@ enum Catalogo {
 
     private static func personaggio(_ p: Parte, principale: Bool) -> Personaggio {
         Personaggio(personaggio: p.seStesso == true ? p.person.name : p.character.name, attore: p.person.name,
-                    foto: p.character.image?.medium ?? "", fotoAttore: p.person.image?.medium ?? "", principale: principale)
+                    foto: p.character.image?.medium ?? "", fotoAttore: p.person.image?.medium ?? "", principale: principale, genere: p.person.gender)
     }
 
     private static func serie(_ q: String) async throws -> [Risultato] {
@@ -123,6 +123,7 @@ enum Catalogo {
             let index: Int?
             let description: String?
             let thumbnail: Miniatura?
+            let pageprops: [String: String]?
         }
         struct Elenco: Decodable { let pages: [Pagina]?; let normalized: [Coppia]?; let redirects: [Coppia]? }
         struct Analisi: Decodable { let title: String; let wikitext: String }
@@ -173,6 +174,54 @@ enum Catalogo {
         return try finisci(senzaParentesi(p.title), anno, "Wikipedia", "https://it.wikipedia.org/?curid=\(id)", "", righe.map {
             Personaggio(personaggio: $0.personaggio, attore: $0.attore, fotoAttore: $0.pagina.flatMap { foto[$0] } ?? "")
         })
+    }
+
+    // MARK: puntate e codice IMDb
+
+    private struct Riferimenti: Decodable {
+        struct Codici: Decodable { let imdb: String? }
+        let externals: Codici?
+    }
+    private struct Uscita: Decodable { let season: Int; let number: Int?; let name: String? }
+    private struct Fatti: Decodable {
+        struct Fatto: Decodable {
+            struct Dato: Decodable { struct Valore: Decodable { let value: String }; let datavalue: Valore? }
+            let mainsnak: Dato
+        }
+        let claims: [String: [Fatto]]
+    }
+
+    /// Il numero nella pagina della fonte: .../shows/123/nome oppure ...?curid=123
+    private static func numero(_ t: Titolo) throws -> Int {
+        let pezzi = t.pagina.components(separatedBy: t.fonte == "TVmaze" ? "/shows/" : "curid=")
+        guard pezzi.count > 1, let n = Int(pezzi[1].prefix { $0.isNumber }) else { throw ErroreCatalogo(testo: "Titolo senza riferimento alla fonte.") }
+        return n
+    }
+
+    static func puntate(_ t: Titolo) async throws -> [Episodio] {
+        try await leggi([Uscita].self, "https://api.tvmaze.com/shows/\(numero(t))/episodes").compactMap { u in
+            u.number.map { Episodio(stagione: u.season, numero: $0, nome: u.name ?? "") }
+        }
+    }
+
+    /// Genere degli attori fissi, per i titoli salvati prima della versione 0.3.
+    static func generi(_ t: Titolo) async throws -> [String: String] {
+        guard t.fonte == "TVmaze" else { return [:] }
+        let parti = try await leggi([Parte].self, "https://api.tvmaze.com/shows/\(numero(t))/cast")
+        return Dictionary(parti.compactMap { p in p.person.gender.map { (p.person.name, $0) } }, uniquingKeysWith: { a, _ in a })
+    }
+
+    static func imdb(_ t: Titolo) async throws -> Int? {
+        let codice: String?
+        if t.fonte == "TVmaze" {
+            codice = try await leggi(Riferimenti.self, "https://api.tvmaze.com/shows/\(numero(t))").externals?.imdb
+        } else {
+            let pagine = try await wiki(["pageids": "\(numero(t))", "prop": "pageprops", "ppprop": "wikibase_item"]).query?.pages
+            guard let voce = pagine?.first?.pageprops?["wikibase_item"] else { return nil }
+            codice = try await leggi(Fatti.self, "https://www.wikidata.org/w/api.php",
+                                     ["action": "wbgetclaims", "entity": voce, "property": "P345", "format": "json"]).claims["P345"]?.first?.mainsnak.datavalue?.value
+        }
+        return codice.flatMap { Int($0.filter { $0.isNumber }) }
     }
 
     // MARK: uso

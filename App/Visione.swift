@@ -8,7 +8,12 @@ final class Visione: ObservableObject {
     @Published private(set) var scheda: Regia.Scheda?
     @Published private(set) var recenti: [Regia.Recente] = []
     @Published private(set) var frase = AttributedString()
+    @Published private(set) var copione: Copione?
+    /// Per esempio "Sincronizzato, minuto 12:34". Vuoto senza sottotitoli.
+    @Published private(set) var stato = ""
+    @Published private(set) var sincronizzato = false
     private(set) var diario: [String] = []
+    private var guida: Guida?
     private var ricerca: RicercaNomi
     private var regia = Regia()
 
@@ -43,8 +48,13 @@ final class Visione: ObservableObject {
         guard !pulito.isEmpty else { return }
         let esclusi = self.esclusi
         let tutti = ricerca.cerca(pulito, provvisorio: !definitivo, precisione: preferenze.precisione)
-        let trovati = tutti.filter { !esclusi.contains($0.id) }
         let ora = Date()
+        guida?.ascolta(pulito, definitivo: definitivo, ora: ora)
+        var trovati = tutti.filter { !esclusi.contains($0.id) }
+        if let guida, guida.posizione(ora) != nil {
+            // I sottotitoli sanno chi viene nominato: un nome che lì non c'è è probabilmente una parola capita male
+            trovati = trovati.filter { !guida.prevede($0.id, ora: ora) }.map { $0.incerto }
+        }
         regia.ricevi(trovati, definitivo: definitivo, ora: ora)
         pubblica()
         frase = evidenzia(pulito, trovati)
@@ -63,11 +73,54 @@ final class Visione: ObservableObject {
 
     /// Da chiamare di continuo: fa scadere la scheda e fa entrare chi aspetta.
     func batti() {
-        regia.aggiorna(Date())
+        let ora = Date()
+        if let guida {
+            let esclusi = self.esclusi
+            for c in guida.batti(ora) where !esclusi.contains(c.trovato.id) {
+                regia.annuncia(c.trovato, ora: ora)
+                diario.append("\(ora.formatted(date: .omitted, time: .standard))    * \(personaggio(c.trovato.id)?.personaggio ?? c.trovato.id)\(c.trovato.ambigua ? " (forse)" : ""), dai sottotitoli al minuto \(Visione.minuto(c.quando))")
+            }
+            let punto = guida.posizione(ora)
+            let nuovo = punto.map { "Sincronizzato, minuto " + Visione.minuto($0) } ?? "Cerco il punto della puntata"
+            if stato != nuovo { stato = nuovo }
+            if sincronizzato != (punto != nil) {
+                sincronizzato = punto != nil
+                diario.append("\(ora.formatted(date: .omitted, time: .standard)) --- \(nuovo)")
+            }
+        }
+        regia.aggiorna(ora)
         pubblica()
     }
 
-    func nuovaFrase() { regia.nuovaFrase() }
+    func nuovaFrase() {
+        regia.nuovaFrase()
+        guida?.nuovaFrase()
+    }
+
+    func scegli(_ c: Copione?) {
+        copione = c
+        guida = c.map { Guida($0, personaggi: titolo.personaggi) }
+        stato = ""
+        sincronizzato = false
+        UserDefaults.standard.set(c?.id, forKey: "copione." + titolo.slug)
+    }
+
+    /// Serve a capire chi è "Mr. Wyler". I titoli nuovi ce l'hanno già.
+    func completaGeneri(_ archivio: Archivio) async {
+        guard titolo.fonte == "TVmaze", titolo.personaggi.allSatisfy({ $0.genere == nil }),
+              let generi = try? await Catalogo.generi(titolo), !generi.isEmpty else { return }
+        for i in titolo.personaggi.indices { titolo.personaggi[i].genere = generi[titolo.personaggi[i].attore] }
+        archivio.salva(titolo)
+        guida = copione.map { Guida($0, personaggi: titolo.personaggi) }
+    }
+
+    /// Riprende i sottotitoli dell'ultima volta.
+    func riprendi(_ archivio: Archivio) {
+        guard copione == nil, let id = UserDefaults.standard.string(forKey: "copione." + titolo.slug) else { return }
+        if let c = archivio.copioni(titolo).first(where: { $0.id == id && $0.pronto }) { scegli(c) }
+    }
+
+    private static func minuto(_ s: Double) -> String { String(format: "%d:%02d", Int(max(0, s)) / 60, Int(max(0, s)) % 60) }
 
     func aggiorna(_ p: Personaggio, nomi: [String], ignorato: Bool, archivio: Archivio) {
         guard let i = titolo.personaggi.firstIndex(where: { $0.id == p.id }) else { return }
@@ -76,6 +129,7 @@ final class Visione: ObservableObject {
         titolo.personaggi[i].variantiAmbigue = nomi.filter { altri.contains(Testo.senzaAccenti($0)) }
         titolo.personaggi[i].ignorato = ignorato ? true : nil
         ricerca = RicercaNomi(personaggi: titolo.personaggi)
+        guida = copione.map { Guida($0, personaggi: titolo.personaggi) }
         archivio.salva(titolo)
         togliEsclusi()
     }

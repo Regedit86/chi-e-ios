@@ -32,8 +32,32 @@ final class Archivio: ObservableObject {
 
     func elimina(_ t: Titolo) {
         try? FileManager.default.removeItem(at: file(t))
+        try? FileManager.default.removeItem(at: cartella(t))
         ricarica()
     }
+
+    // MARK: sottotitoli
+
+    private func cartella(_ t: Titolo) -> URL { URL.documentsDirectory.appending(path: "sottotitoli/" + t.slug, directoryHint: .isDirectory) }
+    private func file(_ c: Copione, di t: Titolo) -> URL { cartella(t).appending(path: Testo.slug(c.id) + ".json") }
+
+    func copioni(_ t: Titolo) -> [Copione] {
+        let file = (try? FileManager.default.contentsOfDirectory(at: cartella(t), includingPropertiesForKeys: nil)) ?? []
+        return file.filter { $0.pathExtension == "json" }
+            .compactMap { u in (try? Data(contentsOf: u)).flatMap { try? JSONDecoder().decode(Copione.self, from: $0) } }
+            .sorted { $0.id.localizedStandardCompare($1.id) == .orderedAscending }
+    }
+
+    func salva(_ c: Copione, di t: Titolo) {
+        do {
+            try FileManager.default.createDirectory(at: cartella(t), withIntermediateDirectories: true)
+            try JSONEncoder().encode(c).write(to: file(c, di: t), options: .atomic)
+        } catch {
+            print("Sottotitoli non salvati:", error)
+        }
+    }
+
+    func elimina(_ c: Copione, di t: Titolo) { try? FileManager.default.removeItem(at: file(c, di: t)) }
 
     private func file(_ t: Titolo) -> URL { cartella.appending(path: t.slug + ".json") }
 }

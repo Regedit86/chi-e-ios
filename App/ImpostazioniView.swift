@@ -10,6 +10,11 @@ struct ImpostazioniView: View {
     @Environment(\.dismiss) private var chiudi
     @State private var copiata = false
     @State private var ripristina = false
+    @State private var chiave = Portachiavi.leggi(.chiave)
+    @State private var utente = Portachiavi.leggi(.utente)
+    @State private var password = Portachiavi.leggi(.password)
+    @State private var esito = ""
+    @State private var provando = false
 
     init(attivo: Bool = false, trascrizione: (() -> String)? = nil) {
         self.attivo = attivo
@@ -22,6 +27,7 @@ struct ImpostazioniView: View {
                 scheda
                 riconoscimento
                 schermo
+                sottotitoli
                 altro
             }
             .navigationTitle("Impostazioni")
@@ -103,6 +109,33 @@ struct ImpostazioniView: View {
             return "I nomi incerti non si vedono, perché i nominati di recente sono disattivati."
         }
         return "Un nome è incerto quando può indicare più personaggi, per esempio un cognome di famiglia."
+    }
+
+    private var sottotitoli: some View {
+        Section {
+            SecureField("Chiave personale (API key)", text: $chiave)
+            TextField("Nome utente, facoltativo", text: $utente).autocorrectionDisabled().textInputAutocapitalization(.never)
+            SecureField("Password, facoltativa", text: $password)
+            Button(provando ? "Controllo" : "Salva e controlla") { provaAccesso() }.disabled(provando || chiave.isEmpty)
+            if !esito.isEmpty { Text(esito).font(.footnote) }
+            if let pagina = URL(string: "https://www.opensubtitles.com/en/consumers") { Link("Crea la chiave gratuita", destination: pagina) }
+        } header: {
+            Text("OpenSubtitles")
+        } footer: {
+            Text("Serve a scaricare i sottotitoli. Con la sola chiave sono 5 al giorno, con il tuo account 20. Chiave e password restano nel portachiavi del telefono.")
+        }
+    }
+
+    private func provaAccesso() {
+        Portachiavi.scrivi(chiave, .chiave)
+        Portachiavi.scrivi(utente, .utente)
+        Portachiavi.scrivi(password, .password)
+        provando = true
+        esito = ""
+        Task {
+            do { esito = try await OpenSubtitles.comune.prova() } catch { esito = error.localizedDescription }
+            provando = false
+        }
     }
 
     private var schermo: some View {

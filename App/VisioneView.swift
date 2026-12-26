@@ -9,6 +9,7 @@ struct VisioneView: View {
     @EnvironmentObject private var impostazioni: Impostazioni
     @State private var aperto: Personaggio?
     @State private var apriImpostazioni = false
+    @State private var apriSottotitoli = false
     private var scelte: Preferenze { impostazioni.valori }
 
     init(titolo: Titolo) { _visione = StateObject(wrappedValue: Visione(titolo: titolo)) }
@@ -38,6 +39,9 @@ struct VisioneView: View {
         .sheet(isPresented: $apriImpostazioni) {
             ImpostazioniView(attivo: ascolto.fase != .fermo) { trascrizione }
         }
+        .sheet(isPresented: $apriSottotitoli) {
+            SottotitoliView(titolo: visione.titolo, scelto: visione.copione?.id) { visione.scegli($0) }
+        }
         .sensoryFeedback(trigger: visione.scheda?.trovato.id) { _, nuovo in
             scelte.vibrazione && nuovo != nil ? SensoryFeedback.impact(weight: .light) : nil
         }
@@ -49,6 +53,8 @@ struct VisioneView: View {
                 try? await Task.sleep(for: .milliseconds(250))
             }
         }
+        .onAppear { visione.riprendi(archivio) }
+        .task { await visione.completaGeneri(archivio) }
         .onAppear { ascolto.ricevi = { [weak visione = self.visione] testo, definitivo in visione?.ricevi(testo, definitivo: definitivo) } }
         .onDisappear { ascolto.ferma() }
     }
@@ -60,6 +66,7 @@ struct VisioneView: View {
                     scena(tempo.date, largo: largo, spazio: spazio)
                 }
                 .frame(minHeight: largo ? max(200, spazio.height - 70) : 300, alignment: largo ? .leading : .topLeading)
+                if ascolto.fase == .attivo, visione.copione != nil { statoSincronia }
                 if scelte.frase {
                     Divider()
                     Text(visione.frase)
@@ -78,7 +85,7 @@ struct VisioneView: View {
     }
 
     private var trascrizione: String {
-        "\(visione.titolo.titolo), app nativa, motore \(scelte.motore.nome), precisione \(scelte.precisione.rawValue)\n" + visione.diario.joined(separator: "\n")
+        "\(visione.titolo.titolo)\(visione.copione.map { ", " + $0.nome + ", " + ($0.italiano ? "sottotitoli italiani" : "sottotitoli tradotti") } ?? ""), app nativa, motore \(scelte.motore.nome), precisione \(scelte.precisione.rawValue)\n" + visione.diario.joined(separator: "\n")
     }
 
     // MARK: scena
@@ -132,7 +139,7 @@ struct VisioneView: View {
                     }
                     Text(p.attore).lineLimit(2)
                 }
-                Text("\(s.trovato.ambigua ? "Forse: sentito" : "Sentito") «\(s.trovato.sentito)»").font(.subheadline).foregroundStyle(Colori.tenue)
+                Text("\(s.trovato.daSottotitoli ? "Nominato come" : s.trovato.ambigua ? "Forse: sentito" : "Sentito") «\(s.trovato.sentito)»").font(.subheadline).foregroundStyle(Colori.tenue)
                 if !scelte.fissa {
                     ProgressView(value: max(0, min(1, 1 - ora.timeIntervalSince(s.inizio) / scelte.durata))).accessibilityHidden(true)
                 }
@@ -177,11 +184,40 @@ struct VisioneView: View {
                 Button("Annulla") { ascolto.ferma() }
             } else {
                 Text("Appoggia il telefono vicino alla TV.").font(.title3).foregroundStyle(Colori.tenue)
+                sceltaSottotitoli
                 Button("Ascolta") { ascolto.avvia(nomi: visione.suggeriti, motore: scelte.motore) }.buttonStyle(Pieno())
             }
             if let e = ascolto.errore { Text(e).foregroundStyle(Colori.errore) }
         }
         .padding(.top, 10)
+    }
+
+    private var sceltaSottotitoli: some View {
+        Button { apriSottotitoli = true } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "captions.bubble").foregroundStyle(Colori.giallo)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(visione.copione?.nome ?? "Sottotitoli").fontWeight(.semibold).lineLimit(2)
+                    Text(visione.copione == nil ? "Scegli la puntata: i nomi saranno più precisi" : "Tocca per cambiare puntata").font(.footnote).foregroundStyle(Colori.tenue)
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(12)
+            .background(Colori.piano, in: RoundedRectangle(cornerRadius: 10))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var statoSincronia: some View {
+        Button { apriSottotitoli = true } label: {
+            HStack(spacing: 8) {
+                Image(systemName: visione.sincronizzato ? "checkmark.circle.fill" : "magnifyingglass")
+                    .foregroundStyle(visione.sincronizzato ? Colori.giallo : Colori.tenue)
+                Text(visione.stato).font(.footnote).foregroundStyle(Colori.tenue)
+            }
+        }
+        .buttonStyle(.plain)
     }
 
     // MARK: cast
