@@ -24,7 +24,7 @@ final class SincroniaTests: XCTestCase {
     }
 
     /// Fa sentire le battute da un certo punto, con metà delle parole diverse. `spostata` è l'orologio meno la puntata.
-    func senti(_ g: Guida, _ b: [Battuta], _ da: Double, _ a: Double, spostata: Double, _ d: inout Dado) -> [String] {
+    func senti(_ g: Guida, _ b: [Battuta], _ da: Double, _ a: Double, spostata: Double, suono: Bool = false, _ d: inout Dado) -> [String] {
         var nomi: [String] = [], ora = da + spostata
         for x in b where x.inizio >= da && x.fine <= a {
             var detto: [String] = []
@@ -32,7 +32,7 @@ final class SincroniaTests: XCTestCase {
             for (i, w) in p.enumerated() {
                 detto.append(Bool.random(using: &d) ? w : Self.parole.randomElement(using: &d)!)
                 let quando = x.inizio + spostata + Double(i + 1) / 2.6
-                while ora < quando { nomi += g.batti(zero + ora).map { $0.trovato.id }; ora += 0.25 }
+                while ora < quando { if suono { g.suono(0.05, ora: zero + ora) }; nomi += g.batti(zero + ora).map { $0.trovato.id }; ora += 0.25 }
                 g.ascolta(detto.joined(separator: " "), definitivo: i == p.count - 1, ora: zero + quando)
             }
         }
@@ -54,6 +54,66 @@ final class SincroniaTests: XCTestCase {
             _ = senti(g, b, 600, 660, spostata: 770, &d)
             XCTAssertEqual(g.posizione(zero + 1430) ?? -1, 660, accuracy: 2.5, "salto \(seme)")
         }
+    }
+
+    /// L'iPhone tiene aperta la stessa frase per minuti: dopo un salto le parole vecchie non devono riportare indietro.
+    func testSaltoDentroLaStessaFrase() {
+        for seme in 1...6 as ClosedRange<UInt64> {
+            var d = Dado(s: seme)
+            var b = puntata(&d)
+            let k = b.firstIndex { $0.inizio > 312 }!
+            b[k] = Battuta(inizio: b[k].inizio, fine: b[k].fine, testo: b[k].testo + " Kate")
+            let g = Guida(Copione(id: "x", nome: "", lingua: "it", fonte: "", battute: b), personaggi: [kate])
+            var detto = "", nomi: [String] = [], ora = 100.0
+            // Da 100 a 145, poi 15 secondi senza parole ma con il suono acceso, poi il video è a 300
+            for (da, a, spostata) in [(100.0, 145.0, 0.0), (300.0, 345.0, -140.0)] {
+                for x in b where x.inizio >= da && x.fine <= a {
+                    let p = x.testo.split(separator: " ").map(String.init)
+                    for (i, w) in p.enumerated() where w == "Kate" || Bool.random(using: &d) {
+                        let quando = x.inizio + spostata + Double(i + 1) / 2.6
+                        while ora < quando { g.suono(0.05, ora: zero + ora); nomi += g.batti(zero + ora).map { $0.trovato.id }; ora += 0.25 }
+                        detto += " " + w
+                        g.ascolta(detto, definitivo: false, ora: zero + quando)
+                    }
+                }
+            }
+            XCTAssertEqual(g.posizione(zero + ora) ?? -1, ora + 140, accuracy: 2.5, "seme \(seme)")
+            XCTAssertEqual(nomi, ["kate"], "seme \(seme)")
+        }
+    }
+
+    func testMotoreMutoNonEPausa() {
+        var d = Dado(s: 3)
+        let b = puntata(&d), g = Guida(Copione(id: "x", nome: "", lingua: "it", fonte: "", battute: b), personaggi: [])
+        _ = senti(g, b, 200, 260, spostata: 0, suono: true, &d)
+        // Nessuna parola per 15 secondi, ma la TV si sente: resta agganciata
+        for i in 0..<60 { let t = zero + 260 + Double(i) / 4; g.ascolta("", definitivo: false, ora: t); g.suono(0.05, ora: t); _ = g.batti(t) }
+        XCTAssertNotNil(g.posizione(zero + 275))
+        // Poi silenzio vero: in pochi secondi se ne accorge
+        var fermo = 0.0
+        while g.posizione(zero + 275 + fermo) != nil, fermo < 60 { g.suono(0.002, ora: zero + 275 + fermo); _ = g.batti(zero + 275 + fermo); fermo += 0.25 }
+        XCTAssertLessThan(fermo, 9)
+    }
+
+    func testTraduzioneInCorso() {
+        var d = Dado(s: 5)
+        let b = puntata(&d)
+        var c = Copione(id: "x", nome: "", lingua: "en", fonte: "", battute: b.map { Battuta(inizio: $0.inizio, fine: $0.fine, testo: "nothing here") })
+        let g = Guida(c, personaggi: [])
+        _ = senti(g, b, 100, 130, spostata: 0, &d)
+        XCTAssertNil(g.posizione(zero + 130))
+        for i in c.battute.indices { c.battute[i].tradotto = b[i].testo }
+        g.aggiorna(c, personaggi: [])
+        _ = senti(g, b, 130, 170, spostata: 0, &d)
+        XCTAssertEqual(g.posizione(zero + 170) ?? -1, 170, accuracy: 2.5)
+    }
+
+    func testNomiAggiuntiInItaliano() {
+        let p = Personaggio(id: "pm", personaggio: "Nicol", varianti: ["Nicol", "primo ministro"])
+        let c = Copione(id: "x", nome: "", lingua: "en", fonte: "", battute: [
+            Battuta(inizio: 0, fine: 1, testo: "The prime minister is here", tradotto: "Il primo ministro è qui"),
+            Battuta(inizio: 2, fine: 3, testo: "Nicol!", tradotto: "Nicol!")])
+        XCTAssertEqual(c.citazioni([p]).map { $0.trovato.id }, ["pm", "pm"])
     }
 
     func testAltroDialogoNonAggancia() {
