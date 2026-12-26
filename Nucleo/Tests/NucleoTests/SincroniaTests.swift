@@ -1,0 +1,118 @@
+import XCTest
+@testable import Nucleo
+
+/// Testi inventati: nel repository non entra nessun sottotitolo vero.
+final class SincroniaTests: XCTestCase {
+    struct Dado: RandomNumberGenerator {
+        var s: UInt64
+        mutating func next() -> UInt64 { s = s &* 6364136223846793005 &+ 1442695040888963407; return s ^ (s >> 29) }
+    }
+    static let parole = Array(Vocabolario.italiano.filter { $0.count > 2 }.sorted().prefix(6000))
+    let zero = Date(timeIntervalSince1970: 1_700_000_000)
+    let kate = Personaggio(id: "kate", personaggio: "Kate Wyler", varianti: ["Kate Wyler", "Kate"], variantiAmbigue: ["Wyler"], genere: "Female")
+    let hal = Personaggio(id: "hal", personaggio: "Hal Wyler", varianti: ["Hal Wyler", "Hal"], variantiAmbigue: ["Wyler"], genere: "Male")
+
+    func puntata(_ d: inout Dado) -> [Battuta] {
+        var t = 5.0, b: [Battuta] = []
+        while t < 900 {
+            let p = (0..<Int.random(in: 3...9, using: &d)).map { _ in Self.parole.randomElement(using: &d)! }
+            let durata = Double(p.count) / 2.6
+            b.append(Battuta(inizio: t, fine: t + durata, testo: p.joined(separator: " ")))
+            t += durata + Double.random(in: 0.2...2, using: &d)
+        }
+        return b
+    }
+
+    /// Fa sentire le battute da un certo punto, con metà delle parole diverse. `spostata` è l'orologio meno la puntata.
+    func senti(_ g: Guida, _ b: [Battuta], _ da: Double, _ a: Double, spostata: Double, _ d: inout Dado) -> [String] {
+        var nomi: [String] = [], ora = da + spostata
+        for x in b where x.inizio >= da && x.fine <= a {
+            var detto: [String] = []
+            let p = x.testo.split(separator: " ").map(String.init)
+            for (i, w) in p.enumerated() {
+                detto.append(Bool.random(using: &d) ? w : Self.parole.randomElement(using: &d)!)
+                let quando = x.inizio + spostata + Double(i + 1) / 2.6
+                while ora < quando { nomi += g.batti(zero + ora).map { $0.trovato.id }; ora += 0.25 }
+                g.ascolta(detto.joined(separator: " "), definitivo: i == p.count - 1, ora: zero + quando)
+            }
+        }
+        return nomi
+    }
+
+    func testAggancioPausaESalto() {
+        for seme in 1...6 as ClosedRange<UInt64> {
+            var d = Dado(s: seme)
+            let b = puntata(&d), g = Guida(Copione(id: "x", nome: "", lingua: "it", fonte: "", battute: b), personaggi: [])
+            _ = senti(g, b, 200, 260, spostata: 1000, &d)
+            XCTAssertEqual(g.posizione(zero + 1260) ?? -1, 260, accuracy: 2.5, "aggancio \(seme)")
+            // Video fermo per un minuto: smette di mostrare nomi
+            for i in 0..<240 { _ = g.batti(zero + 1260 + Double(i) / 4) }
+            XCTAssertNil(g.posizione(zero + 1320), "pausa \(seme)")
+            _ = senti(g, b, 262, 310, spostata: 1060, &d)
+            XCTAssertEqual(g.posizione(zero + 1370) ?? -1, 310, accuracy: 2.5, "ripresa \(seme)")
+            // Salto in avanti senza pausa
+            _ = senti(g, b, 600, 660, spostata: 770, &d)
+            XCTAssertEqual(g.posizione(zero + 1430) ?? -1, 660, accuracy: 2.5, "salto \(seme)")
+        }
+    }
+
+    func testAltroDialogoNonAggancia() {
+        var d = Dado(s: 99)
+        let b = puntata(&d), altra = puntata(&d)
+        let g = Guida(Copione(id: "x", nome: "", lingua: "it", fonte: "", battute: b), personaggi: [])
+        _ = senti(g, altra, 100, 400, spostata: 0, &d)
+        XCTAssertNil(g.posizione(zero + 400))
+    }
+
+    func testNomiAlMomentoGiusto() {
+        var d = Dado(s: 7)
+        var b = puntata(&d)
+        let i = b.firstIndex { $0.inizio > 300 }!, j = b.firstIndex { $0.inizio > 340 }!
+        b[i] = Battuta(inizio: b[i].inizio, fine: b[i].fine, testo: b[i].testo + " Kate")
+        b[j] = Battuta(inizio: b[j].inizio, fine: b[j].fine, testo: b[j].testo + " Hal")
+        let g = Guida(Copione(id: "x", nome: "", lingua: "it", fonte: "", battute: b), personaggi: [kate, hal])
+        XCTAssertEqual(g.nomi, 2)
+        XCTAssertEqual(senti(g, b, 200, 330, spostata: 50, &d), ["kate"])
+        XCTAssertEqual(senti(g, b, 330, 380, spostata: 50, &d), ["hal"])
+        XCTAssertTrue(g.prevede("hal", ora: zero + 395))
+        XCTAssertFalse(g.prevede("kate", ora: zero + 395))
+    }
+
+    func testLetturaSrt() {
+        let srt = "\u{FEFF}1\r\n00:00:01,000 --> 00:00:02,500\r\n<i>- [Kate] Ciao.</i>\r\n- HAL: Eccomi!\r\n\r\n2\r\n00:01:00,000 --> 00:01:02,000\r\n[musica]\r\n\r\n3\r\n01:00:00,000 --> 01:00:01,000\r\nAdvertise at www.OpenSubtitles.org\r\n\r\n4\r\n01:00:05,000 --> 01:00:06,000\r\nMr. Wyler?"
+        XCTAssertEqual(Copione.leggi(srt), [Battuta(inizio: 1, fine: 2.5, testo: "Ciao. Eccomi!"), Battuta(inizio: 3605, fine: 3606, testo: "Mr. Wyler?")])
+        XCTAssertEqual(Copione.leggi(Data("perché".utf8)), [])
+        XCTAssertEqual(Copione.leggi(Data("1\n00:00:01,000 --> 00:00:02,000\nCos".utf8) + Data([0xEC, 0x20, 0xE8])).first?.testo, "Così è")
+    }
+
+    func citati(_ testo: String, _ p: [Personaggio], lingua: String = "en") -> [String] {
+        Copione(id: "x", nome: "", lingua: lingua, fonte: "", battute: [Battuta(inizio: 0, fine: 1, testo: testo)])
+            .citazioni(p).map { $0.trovato.id + ($0.trovato.ambigua ? "?" : "") }.sorted()
+    }
+
+    func testCognomiConTitolo() {
+        XCTAssertEqual(citati("Mr. Wyler is here", [kate, hal]), ["hal"])
+        XCTAssertEqual(citati("La signora Wyler è qui", [kate, hal], lingua: "it"), ["kate"])
+        XCTAssertEqual(citati("Ambassador Wyler is here", [kate, hal]), ["hal?", "kate?"])
+        XCTAssertEqual(citati("Kate Wyler is here", [kate, hal]), ["kate"])
+        var ignoto = kate
+        ignoto.genere = nil
+        XCTAssertEqual(citati("Mrs. Wyler is here", [ignoto, hal]), ["kate"])
+        XCTAssertEqual(citati("Mr. Wyler is here", [ignoto, hal]), ["hal"])
+    }
+
+    func testParoleInglesiComuni() {
+        let will = Personaggio(id: "will", personaggio: "William", varianti: ["William", "Will"])
+        XCTAssertEqual(citati("Will you come? I will.", [will]), [])
+        XCTAssertEqual(citati("Listen, Will, come here", [will]), ["will"])
+        XCTAssertEqual(citati("Kates and halls", [kate, hal]), [])
+    }
+
+    func testCopionePronto() {
+        var c = Copione(id: "x", nome: "", lingua: "en", fonte: "", battute: [Battuta(inizio: 0, fine: 1, testo: "Hello")])
+        XCTAssertFalse(c.pronto)
+        c.battute[0].tradotto = "Ciao"
+        XCTAssertTrue(c.pronto)
+        XCTAssertEqual(try? JSONDecoder().decode(Copione.self, from: JSONEncoder().encode(c)), c)
+    }
+}
