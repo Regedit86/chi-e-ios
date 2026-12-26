@@ -111,25 +111,36 @@ public struct Copione: Codable, Equatable, Identifiable, Sendable {
         let genere = Dictionary(personaggi.compactMap { p in p.genere.map { (p.id, $0) } }, uniquingKeysWith: { a, _ in a })
         var esito: [Citazione] = []
         for b in battute {
-            let caratteri = Array(b.testo)
-            var trovati = ricerca.cerca(b.testo, scritto: true, comuni: italiano ? [] : Copione.comuniInglesi)
-            // "Mr. Wyler" e "Mrs. Trowbridge" dicono di chi si parla anche quando il cognome è condiviso
-            for i in trovati.indices where trovati[i].ambigua {
-                guard let chi = Copione.genere(prima: String(caratteri[..<trovati[i].inizio])) else { continue }
-                // "Mrs." esclude gli uomini. Chi non ha un genere noto resta in gioco solo se non c'è di meglio
-                let qui = trovati.filter { $0.inizio == trovati[i].inizio }
-                let sicuri = qui.filter { genere[$0.id] == chi }
-                let adatti = sicuri.isEmpty ? qui.filter { genere[$0.id] == nil } : sicuri
-                if adatti.count == 1, adatti[0].id == trovati[i].id { trovati[i].ambigua = false }
-            }
-            let certi = Set(trovati.filter { !$0.ambigua }.map { $0.inizio })
-            for var t in trovati where !(t.ambigua && certi.contains(t.inizio)) {
-                t.daSottotitoli = true
-                let quota = Double(t.inizio) / Double(max(caratteri.count, 1))
-                esito.append(Citazione(quando: b.inizio + (b.fine - b.inizio) * quota, trovato: t))
+            let originali = nomi(b.testo, b, ricerca, genere, comuni: italiano ? [] : Copione.comuniInglesi)
+            esito += originali
+            // Nomi che l'utente ha aggiunto in italiano, come "primo ministro"
+            if !italiano, let tradotto = b.tradotto {
+                let gia = Set(originali.map { $0.trovato.id })
+                esito += nomi(tradotto, b, ricerca, genere, comuni: []).filter { !$0.trovato.ambigua && !gia.contains($0.trovato.id) }
             }
         }
         return esito.sorted { $0.quando < $1.quando }
+    }
+
+    private func nomi(_ testo: String, _ b: Battuta, _ ricerca: RicercaNomi, _ genere: [String: String], comuni: Set<String>) -> [Citazione] {
+        let caratteri = Array(testo)
+        var trovati = ricerca.cerca(testo, scritto: true, comuni: comuni)
+        // "Mr. Wyler" e "Mrs. Trowbridge" dicono di chi si parla anche quando il cognome è condiviso
+        for i in trovati.indices where trovati[i].ambigua {
+            guard let chi = Copione.genere(prima: String(caratteri[..<trovati[i].inizio])) else { continue }
+            // "Mrs." esclude gli uomini. Chi non ha un genere noto resta in gioco solo se non c'è di meglio
+            let qui = trovati.filter { $0.inizio == trovati[i].inizio }
+            let sicuri = qui.filter { genere[$0.id] == chi }
+            let adatti = sicuri.isEmpty ? qui.filter { genere[$0.id] == nil } : sicuri
+            if adatti.count == 1, adatti[0].id == trovati[i].id { trovati[i].ambigua = false }
+        }
+        let certi = Set(trovati.filter { !$0.ambigua }.map { $0.inizio })
+        return trovati.filter { !($0.ambigua && certi.contains($0.inizio)) }.map {
+            var t = $0
+            t.daSottotitoli = true
+            let quota = Double(t.inizio) / Double(max(caratteri.count, 1))
+            return Citazione(quando: b.inizio + (b.fine - b.inizio) * quota, trovato: t)
+        }
     }
 
     private static func genere(prima: String) -> String? {
