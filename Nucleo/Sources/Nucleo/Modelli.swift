@@ -11,9 +11,11 @@ public struct Personaggio: Codable, Identifiable, Hashable, Sendable {
     /// Vuoto nei titoli creati prima della versione 0.2 e nei film: valgono i primi dell'elenco.
     public var principale: Bool?
     public var ignorato: Bool?
+    /// "Male" o "Female", quando la fonte lo dice. Serve a capire chi è "Mr. Wyler".
+    public var genere: String?
 
     public init(id: String = "", personaggio: String, attore: String = "", foto: String = "", fotoAttore: String = "",
-                varianti: [String] = [], variantiAmbigue: [String] = [], principale: Bool? = nil) {
+                varianti: [String] = [], variantiAmbigue: [String] = [], principale: Bool? = nil, genere: String? = nil) {
         self.id = id
         self.personaggio = personaggio
         self.attore = attore
@@ -22,6 +24,7 @@ public struct Personaggio: Codable, Identifiable, Hashable, Sendable {
         self.varianti = varianti
         self.variantiAmbigue = variantiAmbigue
         self.principale = principale
+        self.genere = genere
     }
 
     /// La foto migliore: il personaggio in scena, altrimenti l'attore.

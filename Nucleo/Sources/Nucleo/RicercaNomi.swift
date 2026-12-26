@@ -15,7 +15,7 @@ public enum Regola: Int, Sendable {
 public struct Trovato: Hashable, Sendable {
     public let id: String
     public let regola: Regola
-    public let ambigua: Bool
+    public internal(set) var ambigua: Bool
     public let sentito: String
     /// Posizioni in caratteri dentro il testo.
     public let inizio: Int
@@ -23,6 +23,10 @@ public struct Trovato: Hashable, Sendable {
     let parole: Int
     /// Quante volte il personaggio è nominato nel testo.
     public internal(set) var citazioni = 1
+    public internal(set) var daSottotitoli = false
+
+    /// Lo stesso nome, ma non più sicuro.
+    public var incerto: Trovato { var t = self; t.ambigua = true; return t }
 }
 
 /// Cerca i personaggi nominati in una frase. Stessa logica di prova_nomi.py e nomi.js.
@@ -125,7 +129,10 @@ public final class RicercaNomi {
     /// - Parameters:
     ///   - provvisorio: sul testo non ancora definitivo valgono solo i nomi esatti e certi.
     ///   - precisione: `severa` esclude i nomi solo somiglianti, `permissiva` ne accetta di più. `normale` è la regola comune alle tre versioni.
-    public func cerca(_ testo: String, provvisorio: Bool = false, precisione: Preferenze.Precisione = .normale) -> [Trovato] {
+    ///   - scritto: per i sottotitoli, dove i nomi sono scritti giusti: solo quelli esatti, compresi i condivisi.
+    ///   - comuni: altre parole che valgono come nome solo se scritte come un nome proprio.
+    public func cerca(_ testo: String, provvisorio: Bool = false, precisione: Preferenze.Precisione = .normale,
+                      scritto: Bool = false, comuni: Set<String> = []) -> [Trovato] {
         let soglia = precisione == .permissiva ? RicercaNomi.sogliaPermissiva : RicercaNomi.soglia
         let minimo = precisione == .permissiva ? 3 : 4
         let caratteri = Array(testo)
@@ -162,9 +169,9 @@ public final class RicercaNomi {
                 let regola: Regola
                 var ambigua = v.condivisa
                 if pezzo == v.parole {
-                    if n == 1, Vocabolario.comuni.contains(pezzo[0]), !nomeProprio(i) { continue }
+                    if n == 1, Vocabolario.comuni.contains(pezzo[0]) || comuni.contains(pezzo[0]), !nomeProprio(i) { continue }
                     regola = .esatto
-                } else if v.unita.count <= 2 || v.condivisa || pezzo.allSatisfy({ vocabolario.contains($0) }) {
+                } else if scritto || v.unita.count <= 2 || v.condivisa || pezzo.allSatisfy({ vocabolario.contains($0) }) {
                     continue
                 } else {
                     let u = pezzo.joined(), chiave = RicercaNomi.suono(u)

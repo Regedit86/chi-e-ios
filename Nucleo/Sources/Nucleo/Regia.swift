@@ -49,6 +49,12 @@ public struct Regia {
         }
     }
 
+    /// Un nome in arrivo dai sottotitoli, al momento giusto.
+    public mutating func annuncia(_ t: Trovato, ora: Date) {
+        aggiorna(ora)
+        cita(t, ora)
+    }
+
     /// Fa scadere la scheda e fa entrare chi aspetta. Va chiamata spesso, anche senza testo nuovo.
     public mutating func aggiorna(_ ora: Date) {
         if let s = scheda, !preferenze.fissa, ora.timeIntervalSince(s.inizio) >= preferenze.durata { scheda = nil }
