@@ -100,6 +100,8 @@ final class Ascolto: ObservableObject {
 
     /// Testo riconosciuto. Il secondo valore è vero quando la frase è definitiva.
     var ricevi: ((String, Bool) -> Void)?
+    /// Volume del microfono, più volte al secondo.
+    var suono: ((Float) -> Void)?
 
     private var presa: Presa?
     private var analizzatore: SpeechAnalyzer?
@@ -204,7 +206,10 @@ final class Ascolto: ObservableObject {
 
         let (ingresso, uscita) = AsyncStream.makeStream(of: AnalyzerInput.self)
         let presa = Presa(formato: formato, uscita: uscita) { [weak self] v in
-            Task { @MainActor in self?.livello = v }
+            Task { @MainActor in
+                self?.livello = v
+                self?.suono?(v)
+            }
         }
         self.analizzatore = analizzatore
         self.presa = presa

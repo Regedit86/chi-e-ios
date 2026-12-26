@@ -30,7 +30,7 @@ struct Versione: Identifiable, Hashable, Sendable {
 /// Il servizio per programmi di OpenSubtitles.com. La chiave è personale: la mette l'utente nelle impostazioni.
 actor OpenSubtitles {
     static let comune = OpenSubtitles()
-    private static let agente = "DiChiParlano v0.3"
+    private static let agente = "DiChiParlano v0.4"
     private var gettone: (utente: String, valore: String, casa: String, quando: Date)?
 
     private struct Risposta: Decodable {

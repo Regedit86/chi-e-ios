@@ -1,12 +1,15 @@
 import Nucleo
 import SwiftUI
+import Translation
 import UIKit
 
 struct VisioneView: View {
     @EnvironmentObject private var archivio: Archivio
     @StateObject private var visione: Visione
     @StateObject private var ascolto = Ascolto()
+    @StateObject private var traduttore = Traduttore()
     @EnvironmentObject private var impostazioni: Impostazioni
+    @Environment(\.scenePhase) private var fase
     @State private var aperto: Personaggio?
     @State private var apriImpostazioni = false
     @State private var apriSottotitoli = false
@@ -14,7 +17,7 @@ struct VisioneView: View {
 
     init(titolo: Titolo) { _visione = StateObject(wrappedValue: Visione(titolo: titolo)) }
 
-    var body: some View {
+    private var cornice: some View {
         GeometryReader { spazio in
             let largo = spazio.size.width > spazio.size.height
             contenuto(largo: largo, spazio: spazio.size)
@@ -40,23 +43,42 @@ struct VisioneView: View {
             ImpostazioniView(attivo: ascolto.fase != .fermo) { trascrizione }
         }
         .sheet(isPresented: $apriSottotitoli) {
-            SottotitoliView(titolo: visione.titolo, scelto: visione.copione?.id) { visione.scegli($0) }
+            SottotitoliView(titolo: visione.titolo, scelto: visione.copione?.id) { scegli($0) }
         }
-        .sensoryFeedback(trigger: visione.scheda?.trovato.id) { _, nuovo in
-            scelte.vibrazione && nuovo != nil ? SensoryFeedback.impact(weight: .light) : nil
-        }
-        .onChange(of: impostazioni.valori, initial: true) { _, nuove in visione.preferenze = nuove }
-        .onChange(of: ascolto.fase) { _, fase in if fase == .attivo { visione.nuovaFrase() } }
-        .task {
-            while !Task.isCancelled {
-                visione.batti()
-                try? await Task.sleep(for: .milliseconds(250))
+    }
+
+    var body: some View {
+        cornice
+            .sensoryFeedback(trigger: visione.scheda?.trovato.id) { _, nuovo in
+                scelte.vibrazione && nuovo != nil ? SensoryFeedback.impact(weight: .light) : nil
             }
-        }
-        .onAppear { visione.riprendi(archivio) }
-        .task { await visione.completaGeneri(archivio) }
-        .onAppear { ascolto.ricevi = { [weak visione = self.visione] testo, definitivo in visione?.ricevi(testo, definitivo: definitivo) } }
-        .onDisappear { ascolto.ferma() }
+            .onChange(of: impostazioni.valori, initial: true) { _, nuove in visione.preferenze = nuove }
+            .onChange(of: ascolto.fase) { _, fase in if fase == .attivo { visione.nuovaFrase() } }
+            .task {
+                while !Task.isCancelled {
+                    visione.batti()
+                    try? await Task.sleep(for: .milliseconds(250))
+                }
+            }
+            .onChange(of: fase) { _, nuova in
+                // iOS ferma la traduzione quando si esce dall'app: al ritorno riprende da dove era
+                if nuova == .active, traduttore.interrotta, let c = visione.copione { traduttore.avvia(c) }
+            }
+            .translationTask(traduttore.configurazione) { sessione in await traduttore.traduci(sessione) }
+            .onAppear {
+                visione.riprendi(archivio)
+                traduttore.annota = { [weak visione = self.visione] riga in visione?.annota(riga) }
+                traduttore.ricevi = { [weak visione = self.visione, archivio] c in
+                    guard let visione else { return }
+                    archivio.salva(c, di: visione.titolo)
+                    visione.aggiorna(c)
+                }
+                if let c = visione.copione, traduttore.stato.isEmpty { traduttore.avvia(c) }
+            }
+            .task { await visione.completaGeneri(archivio) }
+            .onAppear { ascolto.ricevi = { [weak visione = self.visione] testo, definitivo in visione?.ricevi(testo, definitivo: definitivo) } }
+            .onAppear { ascolto.suono = { [weak visione = self.visione] livello in visione?.suono(livello) } }
+            .onDisappear { ascolto.ferma() }
     }
 
     private func contenuto(largo: Bool, spazio: CGSize) -> some View {
@@ -82,6 +104,17 @@ struct VisioneView: View {
             .padding(.bottom, 24)
         }
         .opacity(scelte.sala ? 0.65 : 1)
+    }
+
+    private func scegli(_ c: Copione?) {
+        visione.scegli(c)
+        traduttore.ferma()
+        guard let c, !c.pronto else { return }
+        Task {
+            // iOS può chiedere di scaricare le lingue: prima deve chiudersi la schermata dei sottotitoli
+            try? await Task.sleep(for: .milliseconds(700))
+            if visione.copione?.id == c.id { traduttore.avvia(c) }
+        }
     }
 
     private var trascrizione: String {
@@ -198,7 +231,7 @@ struct VisioneView: View {
                 Image(systemName: "captions.bubble").foregroundStyle(Colori.giallo)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(visione.copione?.nome ?? "Sottotitoli").fontWeight(.semibold).lineLimit(2)
-                    Text(visione.copione == nil ? "Scegli la puntata: i nomi saranno più precisi" : "Tocca per cambiare puntata").font(.footnote).foregroundStyle(Colori.tenue)
+                    Text(notaSottotitoli).font(.footnote).foregroundStyle(Colori.tenue)
                 }
                 Spacer(minLength: 0)
             }
@@ -209,12 +242,18 @@ struct VisioneView: View {
         .buttonStyle(.plain)
     }
 
+    private var notaSottotitoli: String {
+        if visione.copione == nil { return "Scegli la puntata: i nomi saranno più precisi" }
+        if traduttore.interrotta { return "Traduzione interrotta: tocca e scegli di nuovo la puntata" }
+        return traduttore.stato.isEmpty ? "Tocca per cambiare puntata" : traduttore.stato + ". Puoi già iniziare"
+    }
+
     private var statoSincronia: some View {
         Button { apriSottotitoli = true } label: {
             HStack(spacing: 8) {
                 Image(systemName: visione.sincronizzato ? "checkmark.circle.fill" : "magnifyingglass")
                     .foregroundStyle(visione.sincronizzato ? Colori.giallo : Colori.tenue)
-                Text(visione.stato).font(.footnote).foregroundStyle(Colori.tenue)
+                Text(traduttore.stato.isEmpty ? visione.stato : visione.stato + " · " + traduttore.stato).font(.footnote).foregroundStyle(Colori.tenue)
             }
         }
         .buttonStyle(.plain)

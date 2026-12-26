@@ -97,6 +97,17 @@ final class Visione: ObservableObject {
         guida?.nuovaFrase()
     }
 
+    func suono(_ livello: Float) { guida?.suono(Double(livello), ora: Date()) }
+
+    func annota(_ riga: String) { diario.append("\(Date().formatted(date: .omitted, time: .standard)) --- \(riga)") }
+
+    /// Altre battute tradotte per la puntata in corso.
+    func aggiorna(_ c: Copione) {
+        guard copione?.id == c.id else { return }
+        copione = c
+        guida?.aggiorna(c, personaggi: titolo.personaggi)
+    }
+
     func scegli(_ c: Copione?) {
         copione = c
         guida = c.map { Guida($0, personaggi: titolo.personaggi) }
@@ -111,13 +122,13 @@ final class Visione: ObservableObject {
               let generi = try? await Catalogo.generi(titolo), !generi.isEmpty else { return }
         for i in titolo.personaggi.indices { titolo.personaggi[i].genere = generi[titolo.personaggi[i].attore] }
         archivio.salva(titolo)
-        guida = copione.map { Guida($0, personaggi: titolo.personaggi) }
+        if let copione { guida?.aggiorna(copione, personaggi: titolo.personaggi) }
     }
 
     /// Riprende i sottotitoli dell'ultima volta.
     func riprendi(_ archivio: Archivio) {
         guard copione == nil, let id = UserDefaults.standard.string(forKey: "copione." + titolo.slug) else { return }
-        if let c = archivio.copioni(titolo).first(where: { $0.id == id && $0.pronto }) { scegli(c) }
+        if let c = archivio.copioni(titolo).first(where: { $0.id == id }) { scegli(c) }
     }
 
     private static func minuto(_ s: Double) -> String { String(format: "%d:%02d", Int(max(0, s)) / 60, Int(max(0, s)) % 60) }
@@ -129,7 +140,7 @@ final class Visione: ObservableObject {
         titolo.personaggi[i].variantiAmbigue = nomi.filter { altri.contains(Testo.senzaAccenti($0)) }
         titolo.personaggi[i].ignorato = ignorato ? true : nil
         ricerca = RicercaNomi(personaggi: titolo.personaggi)
-        guida = copione.map { Guida($0, personaggi: titolo.personaggi) }
+        if let copione { guida?.aggiorna(copione, personaggi: titolo.personaggi) }
         archivio.salva(titolo)
         togliEsclusi()
     }

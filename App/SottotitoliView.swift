@@ -1,10 +1,9 @@
 import NaturalLanguage
 import Nucleo
 import SwiftUI
-import Translation
 import UniformTypeIdentifiers
 
-/// Scelta della puntata, download dei sottotitoli e traduzione sul telefono.
+/// Scelta della puntata e download dei sottotitoli. La traduzione prosegue nella schermata di visione.
 struct SottotitoliView: View {
     private let titolo: Titolo
     private let scelto: String?
@@ -22,8 +21,6 @@ struct SottotitoliView: View {
     @State private var errore = false
     @State private var occupato = false
     @State private var importa = false
-    @State private var daTradurre: Copione?
-    @State private var traduzione: TranslationSession.Configuration?
     @State private var lavoro: Task<Void, Never>?
 
     init(titolo: Titolo, scelto: String?, usa: @escaping (Copione?) -> Void) {
@@ -57,7 +54,6 @@ struct SottotitoliView: View {
         .fileImporter(isPresented: $importa, allowedContentTypes: [UTType(filenameExtension: "srt") ?? .plainText, .plainText]) { esito in
             if case .success(let url) = esito { leggi(url) }
         }
-        .translationTask(traduzione) { sessione in await traduci(sessione) }
         .task { await prepara() }
         .onDisappear { lavoro?.cancel() }
     }
@@ -77,12 +73,13 @@ struct SottotitoliView: View {
         Section {
             ForEach(salvati) { c in
                 Button {
-                    if c.pronto { usa(c); chiudi() } else { avviaTraduzione(c) }
+                    usa(c)
+                    chiudi()
                 } label: {
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(c.nome)
-                            Text(c.pronto ? descrizione(c) : "Da tradurre: tocca per completare").font(.footnote).foregroundStyle(Colori.tenue)
+                            Text(c.pronto ? descrizione(c) : "Traduzione da completare: tocca per riprendere").font(.footnote).foregroundStyle(Colori.tenue)
                         }
                         Spacer(minLength: 0)
                         if c.id == scelto { Image(systemName: "checkmark").foregroundStyle(Colori.giallo) }
@@ -238,47 +235,7 @@ struct SottotitoliView: View {
         let nome = p.map { $0.nome.isEmpty ? $0.sigla : "\($0.sigla) · \($0.nome)" } ?? titolo.titolo
         let c = Copione(id: p?.sigla ?? "Film", nome: nome, lingua: lingua, fonte: fonte, battute: battute)
         archivio.salva(c, di: titolo)
-        salvati = archivio.copioni(titolo)
-        if c.pronto {
-            usa(c)
-            chiudi()
-        } else {
-            avviaTraduzione(c)
-        }
-    }
-
-    private func avviaTraduzione(_ c: Copione) {
-        mostra("Traduco sul telefono. La prima volta iOS chiede di scaricare le lingue.", occupato: true)
-        daTradurre = c
-        if traduzione == nil || traduzione?.source != Locale.Language(identifier: c.lingua) {
-            traduzione = TranslationSession.Configuration(source: Locale.Language(identifier: c.lingua), target: Locale.Language(identifier: "it"))
-        } else {
-            traduzione?.invalidate()
-        }
-    }
-
-    private func traduci(_ sessione: TranslationSession) async {
-        guard var c = daTradurre else { return }
-        do {
-            try await sessione.prepareTranslation()
-            for da in stride(from: 0, to: c.battute.count, by: 60) {
-                let fetta = da..<min(da + 60, c.battute.count)
-                mostra("Traduco sul telefono, \(100 * da / c.battute.count)%", occupato: true)
-                let richieste = fetta.map { TranslationSession.Request(sourceText: c.battute[$0].testo, clientIdentifier: "\($0)") }
-                for r in try await sessione.translations(from: richieste) {
-                    if let i = r.clientIdentifier.flatMap({ Int($0) }), c.battute.indices.contains(i) { c.battute[i].tradotto = r.targetText }
-                }
-            }
-            // Una battuta senza risposta non blocca le altre
-            for i in c.battute.indices where c.battute[i].tradotto == nil { c.battute[i].tradotto = "" }
-            daTradurre = nil
-            archivio.salva(c, di: titolo)
-            usa(c)
-            chiudi()
-        } catch {
-            daTradurre = nil
-            salvati = archivio.copioni(titolo)
-            mostra("Traduzione non riuscita. Tocca la puntata in \"Già pronti\" per riprovare.", errore: true)
-        }
+        usa(c)
+        chiudi()
     }
 }
