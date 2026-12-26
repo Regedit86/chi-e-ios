@@ -23,7 +23,8 @@ Rispondi in italiano. Commenti e testi dell'app in italiano.
 | `Nucleo/.../Sottotitoli.swift` | Lettura dei .srt e nomi citati, con il secondo esatto |
 | `Nucleo/.../Sincronia.swift` | A che punto della puntata siamo. `Guida` fa scorrere i nomi |
 | `App/OpenSubtitles.swift` | Ricerca e download, con chiave personale e account facoltativo |
-| `App/SottotitoliView.swift` | Stagione, puntata, download, traduzione sul telefono |
+| `App/SottotitoliView.swift` | Stagione, puntata, download |
+| `App/Traduttore.swift` | Traduzione sul telefono, a pezzi, mentre si guarda |
 | `App/Visione.swift` | Dal testo riconosciuto alle schede |
 | `App/*View.swift` | Schermate |
 
@@ -37,7 +38,9 @@ Rispondi in italiano. Commenti e testi dell'app in italiano.
 - **Chiave, utente e password di OpenSubtitles solo nel portachiavi.** Il repository è pubblico: niente credenziali, sottotitoli o trascrizioni vere, nemmeno nei test.
 - Ordine dei sottotitoli: italiano, poi inglese per non udenti tradotto con il framework Translation. Le traduzioni automatiche del sito vengono per ultime.
 - Agganciati ai sottotitoli, i nomi sentiti che lì non ci sono valgono solo come "forse".
-- Il video fermo si riconosce dal silenzio dove i sottotitoli prevedono dialoghi: l'ascolto resta sempre acceso.
+- Il video fermo si riconosce dal **volume** del microfono dove i sottotitoli prevedono dialoghi: `DictationTranscriber` può restare muto per 10-15 secondi anche se si parla, e tiene aperta la stessa frase per minuti.
+- Dopo un'interruzione o un salto valgono solo le parole nuove (`valideDa`).
+- Traduzione con `.lowLatency`: quella accurata impiega circa 10 minuti a puntata. Niente servizi con chiavi degli utenti (Azure, Google): l'app potrebbe diventare pubblica.
 - Mai salvare l'audio. La trascrizione resta in memoria.
 - Bundle ID fisso: `it.brentegani.dichiparlano`.
 - `SWIFT_VERSION` 5.0 per scelta. L'SDK è iOS 26: `AnalyzerInputConverter` e `CaptureInputSequenceProvider` sono di iOS 27, non usarli.

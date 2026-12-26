@@ -16,9 +16,9 @@ targets:
     info:
       path: App/Info.plist
       properties:
-        CFBundleDisplayName: ChiÈ
-        CFBundleShortVersionString: "0.3"
-        CFBundleVersion: "3"
+        CFBundleDisplayName: ChiE   # senza accento: AltServer per Windows sembra scriverlo male
+        CFBundleShortVersionString: "0.4"
+        CFBundleVersion: "4"
         UILaunchScreen: {}
         NSMicrophoneUsageDescription: Ascolta i dialoghi per riconoscere i nomi dei personaggi. L'audio resta sul telefono.
         NSSpeechRecognitionUsageDescription: Trascrive i dialoghi sul telefono per trovare i nomi dei personaggi.
